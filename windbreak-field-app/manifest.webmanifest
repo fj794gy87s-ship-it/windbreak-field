@@ -1,12 +1,12 @@
 {
  "name": "Windbreak Field",
  "short_name": "Windbreak",
- "description": "Jobs, dispatch, price book, time clock and books for Windbreak Mechanical.",
- "start_url": "./#today",
+ "description": "Price book, jobs, time clock and books for Windbreak Mechanical.",
+ "start_url": "./#home",
  "scope": "./",
  "display": "standalone",
  "orientation": "portrait",
- "background_color": "#0d233d",
+ "background_color": "#f4f5f7",
  "theme_color": "#0d233d",
  "icons": [
   {
@@ -22,7 +22,7 @@
    "purpose": "any"
   },
   {
-   "src": "icons/maskable-512.png",
+   "src": "icons/icon-512.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"
