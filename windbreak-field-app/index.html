@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Windbreak Field</title>
 <meta name="claude:search" content="Field service app for a residential HVAC company, like ServiceTitan. Techs search a picture price book with smart search, build Good/Better/Best options, run jobs, take payments and signatures, clock in and out, and the office tracks customers, payroll, purchase orders and profit. Clean white and navy design with copper accents and a practice mode for rehearsing customer visits.">
-<meta name="theme-color" content="#0d233d">
+<meta name="theme-color" content="#0a0a0a">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Windbreak">
@@ -14,12 +14,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---navy:#0d233d;--cu:#e05d26;--cu-ink:light-dark(#b9441a,#f4844f);--cu-soft:light-dark(#fdf0e9,#3a1d10);
---bg:light-dark(#f4f5f7,#0b1220);--s1:light-dark(#ffffff,#121b2a);--s2:light-dark(#f1f3f6,#18233a);--s3:light-dark(#e8ecf1,#1f2c44);
---ink:light-dark(#0e1726,#eef2f8);--ink2:light-dark(#566275,#9aa7bb);--ink3:light-dark(#8a95a6,#6f7d93);--line:light-dark(#e6e9ee,#223049);
---ok:light-dark(#15803d,#4ade80);--okb:light-dark(#e8f7ee,#0d2a1a);--bad:light-dark(#b42318,#ff8a80);--badb:light-dark(#fdecea,#3a1513);
---art:light-dark(#0d233d,#dfe8f4);--art-fill:light-dark(#dfe8f2,#22324d);--tile:light-dark(#eef3f8,#16223a);
---r:18px;--r2:12px;--sh:0 1px 2px rgba(13,35,61,.05),0 6px 20px rgba(13,35,61,.06);--sh2:0 20px 50px rgba(5,15,30,.22);
+--navy:light-dark(#0a0a0a,#141414);--navy-line:light-dark(#0a0a0a,#262626);--cu:light-dark(#e11d2e,#ff3347);--cu-ink:light-dark(#d0142a,#ff5566);--cu-soft:light-dark(#fdecee,#2a0b10);
+--bg:light-dark(#f5f5f5,#000000);--s1:light-dark(#ffffff,#0e0e0e);--s2:light-dark(#f2f2f2,#161616);--s3:light-dark(#e8e8e8,#1f1f1f);
+--ink:light-dark(#0a0a0a,#f5f5f5);--ink2:light-dark(#5c5c5c,#a3a3a3);--ink3:light-dark(#8c8c8c,#737373);--line:light-dark(#e6e6e6,#242424);
+--ok:light-dark(#0a0a0a,#f5f5f5);--okb:light-dark(#f2f2f2,#161616);--bad:light-dark(#d0142a,#ff5566);--badb:light-dark(#fdecee,#2a0b10);
+--art:light-dark(#0a0a0a,#e8e8e8);--art-fill:light-dark(#ececec,#1f1f1f);--tile:light-dark(#f3f3f3,#161616);
+--r:18px;--r2:12px;--sh:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.05);--sh2:0 20px 50px rgba(0,0,0,.28);
 --safe-b:env(safe-area-inset-bottom);--safe-t:env(safe-area-inset-top)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -29,9 +29,9 @@ h1,h2,h3,h4{margin:0;line-height:1.15;letter-spacing:-.02em}
 button,input,select,textarea{font:inherit;color:inherit}
 input,select,textarea{font-size:16px;background:var(--s1);border:1px solid var(--line);border-radius:var(--r2);padding:10px 12px;width:100%;min-height:46px;transition:border-color .15s,box-shadow .15s}
 textarea{min-height:84px;resize:vertical}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cu);box-shadow:0 0 0 4px color-mix(in srgb,var(--cu) 18%,transparent)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--ink) 10%,transparent)}
 button:focus-visible,a:focus-visible{outline:2px solid var(--cu);outline-offset:2px}
-a{color:var(--cu-ink);text-decoration:none}
+a{color:var(--ink);text-decoration:none}
 .num{font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -48,12 +48,12 @@ a{color:var(--cu-ink);text-decoration:none}
 .nav{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;color:var(--ink2);font-weight:600;min-height:44px}
 .nav svg{width:20px;height:20px;flex:none}
 .nav:hover{background:var(--s2);color:var(--ink)}
-.nav.on{background:var(--cu-soft);color:var(--cu-ink)}
+.nav.on{background:var(--s3);color:var(--ink);box-shadow:inset 3px 0 0 var(--cu)}
 #side .foot{margin-top:auto;padding:12px 10px 0;border-top:1px solid var(--line);font-size:12px;color:var(--ink3)}
 #top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:12px 28px;min-height:68px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px)}
 #top .mark{display:none;width:34px;height:34px;border-radius:9px;overflow:hidden}
 #top .mark svg{width:100%;height:100%;display:block}
-#ttl{font-size:24px;font-weight:800;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ttl{font-size:24px;font-weight:800;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1 1 0}
 #gs{position:relative;width:min(360px,32vw)}
 #gs input{padding-left:40px;border-radius:999px;background:var(--s1);min-height:44px}
 #gs>svg{position:absolute;left:14px;top:13px;width:18px;height:18px;color:var(--ink3);pointer-events:none}
@@ -61,12 +61,12 @@ a{color:var(--cu-ink);text-decoration:none}
 #gsr a{display:flex;gap:10px;align-items:center;padding:10px 14px;color:var(--ink);border-top:1px solid var(--line)}#gsr a:first-child{border:0}#gsr a:hover,#gsr a.hl{background:var(--s2)}
 #gsr small{display:block;color:var(--ink3);font-size:12.5px}#gsr .h{font-size:11.5px;font-weight:700;color:var(--ink3);padding:10px 14px 4px;background:var(--s2)}
 .clockpill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--s1);border-radius:999px;padding:6px 14px 6px 10px;min-height:44px;font-weight:700;cursor:pointer;white-space:nowrap}
-.clockpill i{width:10px;height:10px;border-radius:50%;background:var(--ink3)}.clockpill.on i{background:#22c55e;box-shadow:0 0 0 4px #22c55e33}
+.clockpill i{width:10px;height:10px;border-radius:50%;background:var(--ink3)}.clockpill.on i{background:var(--cu);box-shadow:0 0 0 4px color-mix(in srgb,var(--cu) 22%,transparent);animation:pulse 1.6s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--cu) 8%,transparent)}}
 .me{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--s1);border-radius:999px;padding:4px 12px 4px 4px;min-height:44px;font-weight:700;cursor:pointer;max-width:200px}
 .me .av{width:34px;height:34px}
-#banner:empty{display:none}#banner{margin:0 28px 4px;border-radius:12px;background:light-dark(#fff7e0,#33270a);color:light-dark(#7a5300,#f5c451);padding:10px 14px;font-size:14px;font-weight:600}
+#banner:empty{display:none}#banner{margin:0 28px 4px;border-radius:12px;background:var(--s1);border:1px solid var(--line);border-left:3px solid var(--cu);color:var(--ink);padding:10px 14px;font-size:14px;font-weight:600}
 #prac{display:none}
-body.practice #prac{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 28px 8px;padding:10px 14px;border-radius:14px;background:linear-gradient(90deg,var(--cu),#f08a4b);color:#fff;font-weight:600;font-size:14px}
+body.practice #prac{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 28px 8px;padding:10px 14px;border-radius:14px;background:var(--navy);border:1px solid var(--navy-line);color:#fff;font-weight:600;font-size:14px}#prac b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--cu);margin-right:8px;vertical-align:1px}
 #prac b{font-weight:800}#prac span{flex:1;min-width:200px}#prac button{background:#ffffff26;border:1px solid #ffffff55;color:#fff;border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer;min-height:36px}
 main{padding:8px 28px 120px;max-width:1240px}
 #tabs{display:none}.lbl-short{display:none}@media(max-width:959px){.lbl-short{display:inline}}
@@ -75,14 +75,14 @@ main{padding:8px 28px 120px;max-width:1240px}
 #top{padding:calc(10px + var(--safe-t)) 16px 10px;flex-wrap:wrap;gap:8px;min-height:0}
 #top .mark{display:block}#ttl{font-size:21px}#gs{order:10;width:100%}
 .me #mename{display:none}.me{padding:4px}.clockpill{padding:6px 12px 6px 10px}
-#banner{margin:0 16px 6px}body.practice #prac{margin:0 16px 8px;padding:8px 10px;gap:6px}#prac span i{display:none}#prac span{min-width:0;flex:1 1 100%}#prac button{min-height:32px;padding:4px 12px;font-size:13px}
+#banner{margin:0 16px 6px}body.practice #prac{margin:0 16px 8px;padding:8px 10px;gap:6px}#prac span i{display:none}#prac>span{min-width:0;flex:1 1 auto;white-space:nowrap}#prac button{min-height:32px;padding:4px 12px;font-size:13px}body.practice #prac{flex-wrap:nowrap}
 .actionbar .btn{padding:8px 6px;font-size:13.5px}.lbl-long{display:none}
 main{padding:6px 16px calc(110px + var(--safe-b))}
 #tabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:35;background:color-mix(in srgb,var(--s1) 92%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:6px 6px calc(6px + var(--safe-b))}
 #tabs a,#tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--ink3);font-size:11px;font-weight:700;background:none;border:0;min-height:54px;border-radius:12px;cursor:pointer}
 #tabs svg{width:23px;height:23px}#tabs .on{color:var(--cu-ink)}
-#tabs .fab span{width:52px;height:52px;margin-top:-26px;border-radius:18px;background:var(--navy);color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px rgba(13,35,61,.35)}
-#tabs .fab.on span{background:var(--cu)}#tabs .fab svg{width:25px;height:25px}
+#tabs .fab span{width:52px;height:52px;margin-top:-26px;border-radius:18px;background:var(--ink);color:var(--bg);display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+#tabs .fab.on span{background:var(--ink);box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--cu)}#tabs .fab svg{width:25px;height:25px}
 }
 </style>
 <div id="app">
@@ -111,7 +111,7 @@ main{padding:6px 16px calc(110px + var(--safe-b))}
   <button class="clockpill" id="cp" data-act="goClock" aria-label="Time clock"><i></i><span id="cpt">Clock in</span></button>
   <button class="me" id="mebtn" data-act="pickMe" aria-label="Who is using this phone"><span class="av" id="meav">?</span><span id="mename">Who's here?</span></button>
  </header>
- <div id="prac"><span><b>Practice mode</b><i> · Rehearse a visit with sample customers. Nothing here touches your real jobs or money.</i></span><button data-act="practiceCall">Start a practice call</button><button data-act="practiceReset">Reset</button><button data-act="practice">Exit</button></div>
+ <div id="prac"><span><b>Practice<span class="lbl-long"> mode</span></b><i> · Rehearse a visit with sample customers. Nothing here touches your real jobs or money.</i></span><button data-act="practiceCall"><span class="lbl-long">Start a practice call</span><span class="lbl-short">New call</span></button><button data-act="practiceReset">Reset</button><button data-act="practice">Exit</button></div>
  <div id="banner"></div>
  <main id="main"><p style="color:var(--ink3)">Loading…</p></main>
 </div>
@@ -138,9 +138,9 @@ main{padding:6px 16px calc(110px + var(--safe-b))}
 @media(max-width:640px){.g2,.g3{grid-template-columns:minmax(0,1fr)}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--s1);color:var(--ink);border-radius:12px;padding:9px 16px;min-height:44px;font-weight:700;cursor:pointer;white-space:nowrap;transition:transform .08s,background .15s}
 .btn:active{transform:scale(.97)}.btn:hover{background:var(--s2)}
-.btn svg{width:18px;height:18px}
-.btn.pri{background:var(--cu);border-color:var(--cu);color:#fff}.btn.pri:hover{background:#cf5320}
-.btn.dark{background:var(--navy);border-color:var(--navy);color:#fff}.btn.dark:hover{background:#163659}
+.btn svg{width:18px;height:18px;flex:none}td.bonus input{width:110px;min-height:38px;padding:6px 10px;text-align:right}
+.btn.pri{background:var(--ink);border-color:var(--ink);color:var(--bg)}.btn.pri:hover{opacity:.88}
+.btn.dark{background:var(--navy);border-color:var(--navy-line);color:#fff}.btn.dark:hover{opacity:.88}
 .btn.ghost{background:transparent;border-color:transparent}.btn.ghost:hover{background:var(--s2)}
 .btn.sm{min-height:36px;padding:6px 12px;font-size:14px;border-radius:10px}.btn.lg{min-height:54px;font-size:16px;border-radius:14px;padding:12px 22px}
 .btn.block{width:100%}.btn.danger{color:var(--bad)}
@@ -150,13 +150,13 @@ main{padding:6px 16px calc(110px + var(--safe-b))}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px}.chips::-webkit-scrollbar{display:none}
 .chip{flex:none;border:1px solid var(--line);background:var(--s1);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;cursor:pointer;min-height:38px;color:var(--ink2);white-space:nowrap}
 .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.chip.cu{background:var(--cu-soft);border-color:transparent;color:var(--cu-ink)}
+.chip.cu{background:var(--s1);border-color:var(--ink);color:var(--ink)}
 .badge{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;border-radius:7px;padding:2px 7px;background:var(--s2);color:var(--ink2);white-space:nowrap}
-.badge.cu{background:var(--cu-soft);color:var(--cu-ink)}.badge.ok{background:var(--okb);color:var(--ok)}.badge.navy{background:var(--navy);color:#fff}
-.badge.sample{background:light-dark(#fff4d6,#33270a);color:light-dark(#7a5300,#f5c451)}
-.av{width:36px;height:36px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-weight:800;font-size:13px;flex:none;background:var(--tc,#64748b)}
+.badge.cu{background:var(--s2);color:var(--ink2)}.badge.ok{background:var(--okb);color:var(--ok)}.badge.navy{background:var(--ink);color:var(--bg)}
+.badge.sample{background:var(--s2);color:var(--ink2);border:1px dashed var(--line)}
+.av{width:36px;height:36px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-weight:800;font-size:13px;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);background:var(--tc,#3d3d3d)}
 label.f{display:grid;gap:6px;font-size:13px;font-weight:700;color:var(--ink2)}
-.seg{display:inline-flex;background:var(--s2);border-radius:12px;padding:4px;gap:4px;max-width:100%;overflow-x:auto}
+.seg{display:inline-flex;background:var(--s2);border-radius:12px;padding:4px;gap:4px;max-width:100%;overflow-x:auto;scrollbar-width:none;flex-shrink:0}.seg::-webkit-scrollbar{display:none}.seg button{flex:none}
 .seg button{border:0;background:transparent;border-radius:9px;padding:8px 14px;font-weight:700;color:var(--ink2);cursor:pointer;min-height:38px;white-space:nowrap}
 .seg button.on{background:var(--s1);color:var(--ink);box-shadow:var(--sh)}
 .list{display:grid}.li{display:flex;align-items:center;gap:12px;padding:12px 4px;border-top:1px solid var(--line);color:var(--ink);cursor:pointer}
@@ -168,15 +168,15 @@ label.f{display:grid;gap:6px;font-size:13px;font-weight:700;color:var(--ink2)}
 /* status pills (Gemini palette) */
 .st{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:700;white-space:nowrap;border:1px solid var(--pb);background:var(--pbg);color:var(--pt)}
 .st::before{content:var(--g);font-size:11px}
-.st-unscheduled{--pbg:light-dark(#f1f5f9,#1e293b);--pt:light-dark(#334155,#cbd5e1);--pb:light-dark(#94a3b8,#475569);--g:"○";border-style:dashed}
-.st-scheduled{--pbg:light-dark(#e8edf4,#132f50);--pt:light-dark(#0d233d,#dbeafe);--pb:light-dark(#b7c7dc,#1e4976);--g:"●"}
-.st-dispatched{--pbg:light-dark(#e0f2fe,#082f49);--pt:light-dark(#075985,#7dd3fc);--pb:light-dark(#bae6fd,#0c4a6e);--g:"→"}
-.st-on-site{--pbg:light-dark(#fef3ec,#3c1808);--pt:light-dark(#872e0a,#fdba74);--pb:light-dark(#f6c4a8,#682c12);--g:"◆"}
-.st-parts-pending{--pbg:light-dark(#fef3c7,#451a03);--pt:light-dark(#92400e,#fde68a);--pb:light-dark(#fde68a,#78350f);--g:"❚❚"}
-.st-done{--pbg:light-dark(#ede9fe,#2e1065);--pt:light-dark(#5b21b6,#ddd6fe);--pb:light-dark(#ddd6fe,#4c1d95);--g:"●"}
-.st-invoiced{--pbg:light-dark(#ccfbf1,#042f2e);--pt:light-dark(#115e59,#5eead4);--pb:light-dark(#99f6e4,#134e4a);--g:"≡"}
-.st-paid{--pbg:light-dark(#dcfce7,#052e16);--pt:light-dark(#14532d,#86efac);--pb:light-dark(#bbf7d0,#166534);--g:"✓"}
-.st-canceled{--pbg:light-dark(#ffe4e6,#4c0519);--pt:light-dark(#9f1239,#fecdd3);--pb:light-dark(#fecdd3,#881337);--g:"✕";text-decoration:line-through}
+.st-unscheduled{--pbg:transparent;--pt:var(--ink2);--pb:var(--ink3);--g:"○";border-style:dashed}
+.st-scheduled{--pbg:var(--s1);--pt:var(--ink);--pb:var(--line);--g:"●"}
+.st-dispatched{--pbg:var(--s1);--pt:var(--ink);--pb:var(--ink);--g:"→"}
+.st-on-site{--pbg:var(--ink);--pt:var(--bg);--pb:var(--ink);--g:"◆"}
+.st-parts-pending{--pbg:var(--cu-soft);--pt:var(--cu-ink);--pb:transparent;--g:"❚❚"}
+.st-done{--pbg:var(--s3);--pt:var(--ink);--pb:transparent;--g:"●"}
+.st-invoiced{--pbg:var(--s1);--pt:var(--cu-ink);--pb:var(--cu);--g:"≡"}
+.st-paid{--pbg:var(--s2);--pt:var(--ink2);--pb:transparent;--g:"✓"}
+.st-canceled{--pbg:transparent;--pt:var(--ink3);--pb:var(--line);--g:"✕";text-decoration:line-through}
 /* art tiles */
 .art{display:grid;place-items:center;background:var(--tile);border-radius:14px;flex:none}
 .art svg{width:100%;height:100%;fill:none;stroke:var(--art);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
@@ -188,8 +188,13 @@ td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}tr:las
 tbody tr.go{cursor:pointer}tbody tr.go:hover td{background:var(--s2)}
 td input,td select{min-height:38px;padding:6px 9px}
 .scroll{overflow-x:auto}
-@media(max-width:640px){.stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.stack tr:last-child{border:0}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--ink3);font-size:12.5px;font-weight:600}.stack td:empty{display:none}}
-.bar{height:8px;border-radius:6px;background:var(--s2);overflow:hidden}.bar i{display:block;height:100%;border-radius:6px;background:var(--cu)}
+@media(min-width:641px){.scroll>table.stack{min-width:600px;table-layout:fixed;width:100%}.scroll>table.stack th:first-child{width:110px}.scroll>table.stack th:last-child{width:44px}}
+:root{accent-color:var(--ink)}
+@media(min-width:641px){table.parts th:nth-child(1){width:96px}table.parts th:nth-child(3){width:108px}table.parts th:nth-child(4){width:58px}table.parts th:nth-child(5){width:82px}table.parts th:nth-child(6){width:78px}table.parts th:nth-child(7){width:40px}table.parts td{width:auto!important;padding-left:3px;padding-right:3px}table.parts input{padding:8px 8px}}
+@media(max-width:640px){.stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.stack tr:last-child{border:0}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--ink3);font-size:12.5px;font-weight:600}.stack td:empty{display:none}
+.stack td{width:auto!important;min-width:0}.stack td input,.stack td select{width:100%;min-height:40px;padding:7px 10px}.stack td::before{line-height:40px}.stack td.r{text-align:start}td.bonus input{width:100%}
+.inv{padding:16px;font-size:12.5px}.inv table{font-size:12.5px}.inv td,.inv th{padding:6px 4px}}
+.bar{height:8px;border-radius:6px;background:var(--s2);overflow:hidden}.bar i{display:block;height:100%;border-radius:6px;background:var(--ink)}
 .cost>div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);align-items:center}.cost>div:last-child{border:0}
 .big{font-size:34px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
 .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
@@ -198,8 +203,8 @@ td input,td select{min-height:38px;padding:6px 9px}
 /* home */
 .hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
 @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
-.clockcard{position:relative;overflow:hidden;border-radius:22px;padding:22px;color:#fff;background:radial-gradient(120% 140% at 100% 0%,#1d4470 0%,#0d233d 55%,#0a1b30 100%);min-height:220px;display:flex;flex-direction:column;box-shadow:0 14px 34px rgba(13,35,61,.25)}
-.clockcard h2{font-size:26px;font-weight:800}.clockcard .sub{color:#b4c3d7;font-size:14px;margin-top:4px}
+.clockcard{position:relative;overflow:hidden;border-radius:22px;padding:22px;color:#fff;background:radial-gradient(120% 140% at 100% 0%,#262626 0%,#0a0a0a 60%);border:1px solid var(--navy-line);min-height:220px;display:flex;flex-direction:column;box-shadow:0 14px 34px rgba(0,0,0,.18)}
+.clockcard h2{font-size:26px;font-weight:800}.clockcard .sub{color:#a3a3a3;font-size:14px;margin-top:4px}
 .clockcard .timer{font-size:50px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin:16px 0 4px}
 .clockcard .ctl{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .clockcard select{background:#ffffff16;border-color:#ffffff2e;color:#fff;max-width:300px}.clockcard select option{color:#000}
@@ -212,9 +217,9 @@ td input,td select{min-height:38px;padding:6px 9px}
 .jc .tm{min-width:62px;text-align:center;font-weight:800;font-size:16px}.jc .tm small{display:block;font-size:11.5px;color:var(--ink3);font-weight:700}
 .jc h4{font-size:15px}.jc p{margin:2px 0 0;color:var(--ink2);font-size:13px}
 /* price book */
-.pbhero{background:linear-gradient(135deg,#0d233d,#17375c);border-radius:24px;padding:22px;color:#fff;margin-bottom:16px;position:relative;overflow:hidden}
-.pbhero h2{font-size:26px;font-weight:800}.pbhero p{color:#b8c6d8;margin:4px 0 14px;font-size:14px}
-.sbox{position:relative}.sbox input{min-height:58px;border-radius:16px;padding-left:50px;font-size:17px;border:0;box-shadow:0 10px 30px rgba(0,0,0,.22);background:light-dark(#fff,#0f1828)}
+.pbhero{background:linear-gradient(135deg,#0a0a0a,#1c1c1c);border:1px solid var(--navy-line);border-radius:24px;padding:22px;color:#fff;margin-bottom:16px;position:relative;overflow:hidden}
+.pbhero h2{font-size:26px;font-weight:800}.pbhero p{color:#a3a3a3;margin:4px 0 14px;font-size:14px}
+.sbox{position:relative}.sbox input{color:var(--ink);min-height:58px;border-radius:16px;padding-left:50px;font-size:17px;border:0;box-shadow:0 10px 30px rgba(0,0,0,.22);background:var(--s1)}
 .sbox>svg{position:absolute;left:17px;top:19px;width:21px;height:21px;color:var(--ink3);pointer-events:none}
 .sbox .clr{position:absolute;right:8px;top:8px;width:42px;height:42px;border:0;border-radius:12px;background:var(--s2);cursor:pointer;display:none}
 .sbox.has .clr{display:grid;place-items:center}
@@ -222,20 +227,20 @@ td input,td select{min-height:38px;padding:6px 9px}
 .groups{display:grid;gap:22px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
 .tile{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:18px;background:var(--s1);border:1px solid var(--line);color:var(--ink);cursor:pointer;transition:transform .1s,box-shadow .15s;box-shadow:var(--sh)}
-.tile:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(13,35,61,.1)}
+.tile:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,.1)}
 .tile .art{width:64px;height:64px;padding:5px}.tile b{font-size:15px;line-height:1.2}.tile small{color:var(--ink3);font-weight:600}
 @media(max-width:520px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .items{display:grid;gap:10px}
 .it{display:flex;gap:14px;align-items:center;padding:12px;border-radius:18px;background:var(--s1);border:1px solid var(--line);cursor:pointer;color:var(--ink);transition:box-shadow .15s}
-.it:hover{box-shadow:0 8px 22px rgba(13,35,61,.08)}
+.it:hover{box-shadow:0 8px 22px rgba(0,0,0,.08)}
 .it .t{flex:1;min-width:0}.it h4{font-size:15px;font-weight:700;line-height:1.3}.it p{margin:3px 0 0;color:var(--ink2);font-size:13px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 .it .pr{text-align:right;flex:none}.it .pr b{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums;display:block}.it .pr small{color:var(--ok);font-weight:700;font-size:12px}
 .it .tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
-.it mark{background:light-dark(#ffe9d9,#4a2614);color:inherit;border-radius:3px;padding:0 1px}
-.pickbar svg{width:18px;height:18px;flex:none}.pickbar span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pickbar{position:sticky;top:76px;z-index:20;display:flex;align-items:center;gap:10px;background:var(--navy);color:#fff;border-radius:14px;padding:10px 14px;margin-bottom:12px;font-weight:600}
+.it mark{background:transparent;box-shadow:inset 0 -2px 0 var(--cu);color:inherit;border-radius:3px;padding:0 1px}
+.pickbar svg{width:18px;height:18px;flex:none}.pickbar span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pickbar{position:sticky;top:76px;z-index:20;display:flex;align-items:center;gap:10px;background:var(--navy);border:1px solid var(--navy-line);color:#fff;border-radius:14px;padding:10px 14px;margin-bottom:12px;font-weight:600}
 @media(max-width:959px){.pickbar{top:118px}}
 /* sheet / dialog */
-#sheet{position:fixed;inset:0;z-index:60;background:rgba(6,14,26,.55);display:grid;place-items:center;padding:20px;animation:fade .15s}
+#sheet{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:20px;animation:fade .15s}
 #sheet[hidden]{display:none}
 #sheet .box{background:var(--s1);border-radius:24px;width:min(620px,100%);max-height:calc(100vh - 40px);overflow:auto;box-shadow:var(--sh2);animation:up .2s ease-out}
 #sheet .box.wide{width:min(1100px,100%)}
@@ -247,21 +252,21 @@ td input,td select{min-height:38px;padding:6px 9px}
 @keyframes up{from{transform:translateY(24px);opacity:.4}to{transform:none;opacity:1}}@keyframes fade{from{opacity:0}to{opacity:1}}
 .grab{width:40px;height:5px;border-radius:3px;background:var(--s3);margin:8px auto 0}
 .opt{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;cursor:pointer}
-.opt.on{border-color:var(--cu);background:var(--cu-soft)}
+.opt.on{border-color:var(--ink);background:var(--s2);box-shadow:inset 0 0 0 1px var(--ink)}
 .opt .dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--ink3);flex:none}.opt.on .dot{border:6px solid var(--cu)}
 .opt .t{flex:1}.opt b{display:block}.opt small{color:var(--ink2)}.opt .p{font-weight:800;font-size:17px;font-variant-numeric:tabular-nums}
 .qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .qty button{width:46px;height:46px;border:0;background:var(--s2);font-size:20px;font-weight:700;cursor:pointer}.qty input{width:70px;border:0;text-align:center;border-radius:0;min-height:46px}
 #toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:80;display:grid;gap:8px;pointer-events:none;width:max-content;max-width:92vw}
 #toast div{background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;box-shadow:var(--sh2);font-weight:600;animation:up .2s}
-#toast div.err{background:#8f1d14;color:#fff}
+#toast div.err{background:var(--cu);color:#fff}
 @media(max-width:959px){#toast{bottom:calc(96px + var(--safe-b))}}
 /* job */
 .jobhead{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;margin-bottom:14px}
 .jobhead h2{font-size:28px;font-weight:800}
 .steps{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.steps::-webkit-scrollbar{display:none}
 .steps button{flex:none;border:1px solid var(--line);background:var(--s1);border-radius:999px;padding:7px 13px;font-weight:700;font-size:13px;cursor:pointer;color:var(--ink3);min-height:38px}
-.steps button.done{color:var(--ink2);background:var(--s2)}.steps button.cur{background:var(--navy);color:#fff;border-color:var(--navy)}
+.steps button.done{color:var(--ink2);background:var(--s2)}.steps button.cur{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .line{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.line:first-child{border-top:0}
 .line .t{flex:1;min-width:0}.line h4{font-size:15px;font-weight:700}.line .p{font-weight:800;font-variant-numeric:tabular-nums}
 .actionbar{position:sticky;bottom:12px;z-index:25;display:flex;gap:8px;padding:8px;background:color-mix(in srgb,var(--s1) 92%,transparent);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh2);margin-top:16px}
@@ -269,10 +274,10 @@ td input,td select{min-height:38px;padding:6px 9px}
 @media(max-width:959px){.actionbar{bottom:calc(86px + var(--safe-b))}}
 .gbb{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .gopt{border:1.5px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:8px;background:var(--s1)}
-.gopt>.badge{align-self:flex-start}.gopt.pick{border-color:var(--cu);box-shadow:0 0 0 4px var(--cu-soft)}
+.gopt>.badge{align-self:flex-start}.gopt.pick{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
 .present .gopt{padding:20px}.present .gopt .big{font-size:38px}
 .sig{border:1.5px dashed var(--ink3);border-radius:14px;background:#fff;touch-action:none;width:100%;height:160px;display:block}
-.inv{background:#fff;color:#111;border-radius:14px;padding:26px;font-size:14px}.inv table{font-size:14px}.inv th{color:#555;border-color:#ddd}.inv td{border-color:#eee}.inv h2{color:#0d233d}.inv svg{width:100%;height:auto;display:block}
+.inv{background:#fff;color:#111;border-radius:14px;padding:26px;font-size:14px}.inv table{font-size:14px}.inv th{color:#555;border-color:#ddd}.inv td{border-color:#eee}.inv h2{color:#0a0a0a}.inv svg{width:100%;height:auto;display:block}
 .board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,1fr);gap:12px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x mandatory}
 .col{background:var(--s2);border-radius:18px;padding:10px;scroll-snap-align:start;min-height:260px}
 .col>header{display:flex;align-items:center;gap:8px;padding:4px 4px 10px;font-weight:800}
@@ -280,14 +285,14 @@ td input,td select{min-height:38px;padding:6px 9px}
 .dc select{min-height:36px;padding:4px 8px;font-size:14px}
 .days{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.days::-webkit-scrollbar{display:none}
 .days button{flex:none;width:58px;border:1px solid var(--line);background:var(--s1);border-radius:16px;padding:8px 0;cursor:pointer;display:grid;gap:2px;color:var(--ink2);font-weight:700;font-size:12px}
-.days button b{font-size:19px;color:var(--ink)}.days button.on{background:var(--navy);border-color:var(--navy);color:#b8c6d8}.days button.on b{color:#fff}
+.days button b{font-size:19px;color:var(--ink)}.days button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}.days button.on b{color:var(--bg)}
 .days button i{display:block;width:5px;height:5px;border-radius:50%;background:var(--cu);margin:0 auto;font-style:normal}
 .morelist{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
 .morelist a,.morelist button{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;background:var(--s1);border:1px solid var(--line);font-weight:700;color:var(--ink);cursor:pointer;text-align:left;min-height:64px}
 .morelist svg{width:22px;height:22px;color:var(--cu-ink);flex:none}
 .login{width:100%;max-width:420px;margin:6vh auto 0;display:grid;gap:16px;min-width:0}.login .logo{background:#fff;border-radius:18px;padding:18px 22px;overflow:hidden}.login .logo svg{width:100%;height:auto;max-height:110px;display:block}
 body.auth #side,body.auth #top,body.auth #tabs,body.auth #banner,body.auth #prac{display:none!important}
-body.auth #app{grid-template-columns:minmax(0,1fr)}body.auth main{max-width:none;padding:calc(24px + var(--safe-t)) 16px 40px;min-height:100vh;background:var(--navy)}
+body.auth #app{grid-template-columns:minmax(0,1fr)}body.auth main{max-width:none;padding:calc(24px + var(--safe-t)) 16px 40px;min-height:100vh;background:#000}
 </style>
 <div id="sheet" hidden></div>
 <div id="toast" aria-live="polite"></div>
@@ -297,7 +302,7 @@ body.auth #app{grid-template-columns:minmax(0,1fr)}body.auth main{max-width:none
 <script>
 {
 /* ================= constants ================= */
-let _gid=0;const ICON_SVG0='<svg viewBox="0 0 512 512"><defs><linearGradient id="wsplit" x1="108" y1="0" x2="404" y2="0" gradientUnits="userSpaceOnUse"><stop offset="75%" stop-color="#ffffff"/><stop offset="75%" stop-color="#e05d26"/></linearGradient></defs><rect width="512" height="512" fill="#0d233d"/><path d="M108 136 182 364 256 172 330 364 404 136" fill="none" stroke="url(#wsplit)" stroke-width="48" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="2"/></svg>';
+let _gid=0;const ICON_SVG0='<svg viewBox="0 0 512 512"><defs><linearGradient id="wsplit" x1="108" y1="0" x2="404" y2="0" gradientUnits="userSpaceOnUse"><stop offset="75%" stop-color="#ffffff"/><stop offset="75%" stop-color="#e11d2e"/></linearGradient></defs><rect width="512" height="512" fill="#0a0a0a"/><path d="M108 136 182 364 256 172 330 364 404 136" fill="none" stroke="url(#wsplit)" stroke-width="48" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="2"/></svg>';
 const icon=()=>{const id='ws'+(++_gid);return ICON_SVG0.replace('id="wsplit"','id="'+id+'"').replace('url(#wsplit)','url(#'+id+')')};
 const MARK='<svg viewBox="0 0 512 512"><path d="M108 136 182 364 256 172 330 364 404 136" fill="none" stroke="#fff" stroke-width="48" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="2"/></svg>';
 const TIERS=[['std','Standard','price','This repair includes a 1-year parts and labor warranty covering defects in the parts we installed and the work we performed.','1-year parts & labor'],
@@ -315,7 +320,10 @@ const JOBCOST=new Set(['Parts','Equipment','Refrigerant']);
 const PAYM=['Card','Cash','Check'];
 const VENDORS=['Johnstone Supply','Ferguson HVAC','Carrier Enterprise','Lennox PartsPlus','Trane Supply','Goodman / Daikin supply','Home Depot','Lowe\'s','Amazon'];
 const ROLES=['Owner','Lead tech','Tech','Helper','Office'];
-const COLORS=['#e05d26','#2563eb','#0f9d77','#7c3aed','#db2777','#c08a00','#0891b2','#64748b'];
+const COLORS=['#e11d2e','#3d3d3d','#7a7a7a','#1c1c1c','#a8a8a8','#555555','#8f1220','#2b2b2b'];
+const CMAP={'#e05d26':'#e11d2e','#2563eb':'#3d3d3d','#0f9d77':'#7a7a7a','#7c3aed':'#1c1c1c','#db2777':'#a8a8a8','#c08a00':'#555555','#0891b2':'#8f1220','#64748b':'#2b2b2b','#94a3b8':'#a8a8a8','#1d5fd1':'#3d3d3d'};
+const cap1=t=>t?t[0].toUpperCase()+t.slice(1):t;
+const tcol=c=>CMAP[String(c||'').toLowerCase()]||c||'#a8a8a8';
 const DEF={id:'main',company:'Windbreak Mechanical',tagline:'Built for Panhandle weather',phone:'(806) 555-0142',email:'office@windbreak.example',license:'TACL-B #00000 (sample)',address:'Amarillo, TX',retailRate:8.25,cardFee:3,burden:30,techWage:28,helperWage:18,payPeriod:'weekly',payAnchor:'2026-12-14',otAfter:40,terms:'Payment is due upon receipt unless other arrangements have been agreed to in writing. We accept cash, check, and major credit and debit cards. Any deposits or previous payments will be credited toward your invoice balance. All work is priced upfront and approved before work begins.'};
 const COLS=['settings','team','customers','jobs','punches','expenses','pos','payroll'];
 const GROUPS=[['Repairs',['Capacitors','Electrical & controls','Motors & blowers','Refrigerant & sealed system','Heating repairs','Drains & condensate','Mini split service & parts']],
@@ -337,7 +345,7 @@ const IC={plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
  fwd:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>',
  x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>',
  star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg>',
- starf:'<svg viewBox="0 0 24 24" fill="#e05d26" stroke="#e05d26" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg>',
+ starf:'<svg viewBox="0 0 24 24" fill="#e11d2e" stroke="#e11d2e" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg>',
  dl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>',
  copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',
  phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>',
@@ -348,10 +356,10 @@ const IC={plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
  doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>',
  eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>'};
 const EMPTY={
- jobs:'<svg viewBox="0 0 160 120" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="16" y1="102" x2="144" y2="102" stroke="var(--art)" stroke-width="2"/><path d="M24 102v-8M20 94l4-12 4 12zM33 102V92M28 92l5-14 5 14zM42 102v-7M39 95l3-10 3 10z" stroke="var(--art)" stroke-width="2"/><rect x="52" y="24" width="60" height="74" rx="4" stroke="var(--art)" stroke-width="3"/><path d="M70 24v-6h24v6z" stroke="var(--art)" stroke-width="2"/><path d="M64 42h36M64 54h24M64 66h30" stroke="var(--art)" stroke-width="2"/><circle cx="130" cy="30" r="9" stroke="#e05d26" stroke-width="2.5"/><path d="M130 15v3M130 42v3M115 30h3M142 30h3M119 19l3 3M138 38l3 3M119 41l3-3M138 22l3-3" stroke="#e05d26" stroke-width="2"/></svg>',
- clock:'<svg viewBox="0 0 160 120" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="16" y1="102" x2="144" y2="102" stroke="var(--art)" stroke-width="2"/><circle cx="48" cy="56" r="26" stroke="var(--art)" stroke-width="3"/><circle cx="48" cy="56" r="2" fill="var(--art)"/><path d="M48 38v18h12" stroke="var(--art)" stroke-width="2.5"/><path d="M44 24h8M48 24v3" stroke="var(--art)" stroke-width="2"/><rect x="88" y="60" width="50" height="38" rx="3" stroke="var(--art)" stroke-width="3"/><path d="M88 74h50M104 74v24M122 74v24" stroke="var(--art)" stroke-width="2"/><path d="M96 60V44h34v16" stroke="#e05d26" stroke-width="3"/><path d="M104 44h18" stroke="#e05d26" stroke-width="5"/></svg>',
- people:'<svg viewBox="0 0 160 120" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="20" y1="102" x2="140" y2="102" stroke="var(--art)" stroke-width="2"/><rect x="34" y="28" width="86" height="66" rx="4" stroke="var(--art)" stroke-width="3"/><path d="M34 44h86" stroke="var(--art)" stroke-width="2"/><circle cx="58" cy="58" r="6" stroke="#e05d26" stroke-width="2"/><path d="M48 76c0-6 4-8 10-8s10 2 10 8" stroke="#e05d26" stroke-width="2"/><path d="M76 56h32M76 66h26M76 76h18" stroke="var(--art)" stroke-width="2"/><circle cx="120" cy="30" r="10" stroke="#e05d26" stroke-width="2.5"/><path d="M120 25v10M115 30h10" stroke="#e05d26" stroke-width="2.5"/></svg>',
- money:'<svg viewBox="0 0 160 120" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="20" y1="102" x2="140" y2="102" stroke="var(--art)" stroke-width="2"/><path d="M42 22h50v70l-8-4-8 4-8-4-8 4-8-4-10 4z" stroke="var(--art)" stroke-width="3"/><path d="M52 38h30M52 50h30M52 62h20" stroke="var(--art)" stroke-width="2"/><path d="M98 54l16-16c2-2 6-2 8 0l10 10c2 2 2 6 0 8l-16 16c-2 2-6 2-8 0L98 62z" stroke="#e05d26" stroke-width="2.5"/><circle cx="106" cy="58" r="2.5" stroke="#e05d26" stroke-width="2"/><path d="M92 48l12 8" stroke="#e05d26" stroke-width="2"/></svg>'};
+ jobs:'<svg viewBox="0 0 160 120" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="16" y1="102" x2="144" y2="102" stroke="var(--art)" stroke-width="2"/><path d="M24 102v-8M20 94l4-12 4 12zM33 102V92M28 92l5-14 5 14zM42 102v-7M39 95l3-10 3 10z" stroke="var(--art)" stroke-width="2"/><rect x="52" y="24" width="60" height="74" rx="4" stroke="var(--art)" stroke-width="3"/><path d="M70 24v-6h24v6z" stroke="var(--art)" stroke-width="2"/><path d="M64 42h36M64 54h24M64 66h30" stroke="var(--art)" stroke-width="2"/><circle cx="130" cy="30" r="9" stroke="var(--cu)" stroke-width="2.5"/><path d="M130 15v3M130 42v3M115 30h3M142 30h3M119 19l3 3M138 38l3 3M119 41l3-3M138 22l3-3" stroke="var(--cu)" stroke-width="2"/></svg>',
+ clock:'<svg viewBox="0 0 160 120" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="16" y1="102" x2="144" y2="102" stroke="var(--art)" stroke-width="2"/><circle cx="48" cy="56" r="26" stroke="var(--art)" stroke-width="3"/><circle cx="48" cy="56" r="2" fill="var(--art)"/><path d="M48 38v18h12" stroke="var(--art)" stroke-width="2.5"/><path d="M44 24h8M48 24v3" stroke="var(--art)" stroke-width="2"/><rect x="88" y="60" width="50" height="38" rx="3" stroke="var(--art)" stroke-width="3"/><path d="M88 74h50M104 74v24M122 74v24" stroke="var(--art)" stroke-width="2"/><path d="M96 60V44h34v16" stroke="var(--cu)" stroke-width="3"/><path d="M104 44h18" stroke="var(--cu)" stroke-width="5"/></svg>',
+ people:'<svg viewBox="0 0 160 120" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="20" y1="102" x2="140" y2="102" stroke="var(--art)" stroke-width="2"/><rect x="34" y="28" width="86" height="66" rx="4" stroke="var(--art)" stroke-width="3"/><path d="M34 44h86" stroke="var(--art)" stroke-width="2"/><circle cx="58" cy="58" r="6" stroke="var(--cu)" stroke-width="2"/><path d="M48 76c0-6 4-8 10-8s10 2 10 8" stroke="var(--cu)" stroke-width="2"/><path d="M76 56h32M76 66h26M76 76h18" stroke="var(--art)" stroke-width="2"/><circle cx="120" cy="30" r="10" stroke="var(--cu)" stroke-width="2.5"/><path d="M120 25v10M115 30h10" stroke="var(--cu)" stroke-width="2.5"/></svg>',
+ money:'<svg viewBox="0 0 160 120" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="20" y1="102" x2="140" y2="102" stroke="var(--art)" stroke-width="2"/><path d="M42 22h50v70l-8-4-8 4-8-4-8 4-8-4-10 4z" stroke="var(--art)" stroke-width="3"/><path d="M52 38h30M52 50h30M52 62h20" stroke="var(--art)" stroke-width="2"/><path d="M98 54l16-16c2-2 6-2 8 0l10 10c2 2 2 6 0 8l-16 16c-2 2-6 2-8 0L98 62z" stroke="var(--cu)" stroke-width="2.5"/><circle cx="106" cy="58" r="2.5" stroke="var(--cu)" stroke-width="2"/><path d="M92 48l12 8" stroke="var(--cu)" stroke-width="2"/></svg>'};
 
 /* ================= helpers ================= */
 const $=s=>document.querySelector(s);const main=$('#main');
@@ -467,7 +475,7 @@ function put(col,o){o=clone(o);o.updated=Date.now();S[col].set(o.id,o);dirty();
 function del(col,id){S[col].delete(id);dirty();if(practice)savePractice();else if(mode==='supa'){enqueue({t:'del',c:col,id});saveCacheSoon()}else saveLocalReal()}
 const cfg=()=>({...DEF,...(S.settings.get('main')||{})});
 const team=act=>all('team').filter(t=>!act||t.active!==false).sort((a,b)=>(a.order??9)-(b.order??9)||String(a.name).localeCompare(b.name));
-const tm=id=>S.team.get(id)||{name:'Unassigned',color:'#94a3b8',rate:0};
+const tm=id=>{const t=S.team.get(id);return t?{...t,color:tcol(t.color)}:{name:'Unassigned',color:'#a8a8a8',rate:0}};
 const cust=id=>S.customers.get(id)||{name:'(no customer)'};
 let me=lsGet('wb-me','');
 const meT=()=>S.team.get(me)||(session&&!practice&&team(1).find(t=>t.email&&t.email.toLowerCase()===String(session.user?.email||'').toLowerCase()))||team(1)[0]||null;
@@ -527,7 +535,7 @@ function render(){pend=false;if(mode==='auth')return;const r=route();$('#ttl').t
  if(focusBq){focusBq=false;const i=$('#bq');if(i){i.focus({preventScroll:true});try{i.setSelectionRange(i.value.length,i.value.length)}catch(_){}}}}
 let focusBq=false;
 addEventListener('hashchange',()=>{closeSheet();render()});
-function chrome(){const cur=meT();$('#meav').textContent=cur?ini(cur.name):'?';$('#meav').style.setProperty('--tc',cur?.color||'#94a3b8');$('#mename').textContent=cur?cur.name.split(' ')[0]:'Who\'s here?';
+function chrome(){const cur=meT();$('#meav').textContent=cur?ini(cur.name):'?';$('#meav').style.setProperty('--tc',tcol(cur?.color));$('#mename').textContent=cur?cur.name.split(' ')[0]:'Who\'s here?';
  const p=cur&&openPunch(cur.id);$('#cp').classList.toggle('on',!!p);$('#cpt').innerHTML=p?`<span data-since="${esc(p.in)}">${hms(Date.now()-new Date(p.in))}</span>`:'Clock in';
  document.body.classList.toggle('practice',practice);$('#pracLbl').textContent=practice?'Exit practice mode':'Practice mode'}
 setInterval(()=>document.querySelectorAll('[data-since]').forEach(e=>e.textContent=hms(Date.now()-new Date(e.dataset.since))),1000);
@@ -535,7 +543,7 @@ setInterval(()=>document.querySelectorAll('[data-since]').forEach(e=>e.textConte
 /* ================= shared bits ================= */
 const empty=(ic,t,s,btn)=>`<div class="empty"><div class="ill">${EMPTY[ic]||''}</div><b>${esc(t)}</b><div>${esc(s)}</div>${btn?`<div style="margin-top:14px">${btn}</div>`:''}</div>`;
 function jobCard(j,o={}){const c=cust(j.customerId),t=tm(j.tech),k=calc(j);const tm1=j.time?fmtT(j.time).split(' '):null;
- return`<a class="jc" href="#job-${esc(j.id)}" style="--tc:${esc(t.color)}"><div class="tm">${tm1?esc(tm1[0])+'<small>'+esc(tm1[1])+'</small>':'—<small>any time</small>'}</div>
+ return`<a class="jc" href="#job-${esc(j.id)}" style="--tc:${esc(tcol(t.color))}"><div class="tm">${tm1?esc(tm1[0])+'<small>'+esc(tm1[1])+'</small>':'—<small>any time</small>'}</div>
  <div style="flex:1;min-width:0"><h4>${esc(c.name)} <span class="mut xs">#${esc(j.num)}</span>${sampleTag(j)}</h4><p>${esc(j.type)} · ${esc(j.summary||'No description')}</p>${o.tech?`<p>${esc(t.name)}${o.date&&j.date?' · '+esc(fmtD(j.date)):''}</p>`:''}</div>
  <div class="r">${st(j.status)}<div class="sm b num" style="margin-top:6px">${k.total?m0(k.total):''}</div></div></a>`}
 const jobNum=()=>{let n=1000;for(const j of all('jobs'))n=Math.max(n,+j.num||0);return n+1};
@@ -610,9 +618,9 @@ VIEW.schedule=()=>{const d=ui.day;const js=all('jobs').filter(j=>j.status!=='Can
  const strip=`<div class="days">${days.map(x=>`<button class="${x===d?'on':''}" data-act="day" data-d="${x}"><span>${esc(fmtD(x,{weekday:'short'}))}</span><b>${pd(x).getDate()}</b>${js.some(j=>j.date===x)?'<i></i>':'<i style="opacity:0"></i>'}</button>`).join('')}</div>`;
  const card=j=>{const c=cust(j.customerId);return`<div class="dc" style="--tc:${esc(tm(j.tech).color)}"><div class="row"><b class="num">${j.time?esc(fmtT(j.time)):'Any time'}</b><span class="sp"></span>${st(j.status)}</div><a href="#job-${esc(j.id)}" class="b" style="color:var(--ink)">#${esc(j.num)} · ${esc(c.name)}${sampleTag(j)}</a><div class="mut sm">${esc(j.type)} · ${esc(j.summary||'')}</div>
  <div class="row" style="gap:6px"><select data-b="jobs|${esc(j.id)}|tech" aria-label="Tech" style="flex:1">${opts(T.map(t=>[t.id,t.name]),j.tech,'Unassigned')}</select><select data-b="jobs|${esc(j.id)}|status" aria-label="Status" style="flex:1">${opts(STATUS,j.status)}</select></div></div>`};
- const cols=[...T.map(t=>({t,js:day.filter(j=>j.tech===t.id)})),{t:{id:'',name:'Unassigned',color:'#94a3b8'},js:day.filter(j=>!j.tech||!S.team.get(j.tech))}];
+ const cols=[...T.map(t=>({t,js:day.filter(j=>j.tech===t.id)})),{t:{id:'',name:'Unassigned',color:'#a8a8a8'},js:day.filter(j=>!j.tech||!S.team.get(j.tech))}];
  return`<div class="toolbar">${strip}</div><div class="toolbar"><h2 style="font-size:20px;font-weight:800">${esc(fmtD(d,{weekday:'long',month:'long',day:'numeric'}))}</h2><span class="mut">${day.length} job${day.length==1?'':'s'}</span><span class="sp"></span><div class="seg"><button class="${!ui.board?'on':''}" data-act="board" data-v="0">List</button><button class="${ui.board?'on':''}" data-act="board" data-v="1">Board</button></div><button class="btn pri" data-act="newJob" data-date="${esc(d)}">${IC.plus}New job</button></div>
- ${ui.board?`<div class="board">${un.length?`<section class="col" style="background:transparent;border:1.5px dashed var(--line)"><header>Unscheduled<span class="sp"></span><span class="mut sm">${un.length}</span></header>${un.map(j=>card(j)+`<button class="btn sm block" style="margin:-3px 0 10px" data-act="schedHere" data-id="${esc(j.id)}">Put on ${esc(fmtD(d,{month:'short',day:'numeric'}))}</button>`).join('')}</section>`:''}${cols.map(c=>{const p=c.t.id&&openPunch(c.t.id);return`<section class="col"><header><span class="av" style="--tc:${esc(c.t.color)};width:28px;height:28px;font-size:11px">${esc(ini(c.t.name))}</span>${esc(c.t.name)}<span class="sp"></span>${p?'<span class="badge ok">On clock</span>':''}<span class="mut sm">${c.js.length}</span></header>${c.js.map(card).join('')||'<div class="mut sm" style="padding:6px">No jobs</div>'}</section>`}).join('')}</div>`
+ ${ui.board?`<div class="board">${un.length?`<section class="col" style="background:transparent;border:1.5px dashed var(--line)"><header>Unscheduled<span class="sp"></span><span class="mut sm">${un.length}</span></header>${un.map(j=>card(j)+`<button class="btn sm block" style="margin:-3px 0 10px" data-act="schedHere" data-id="${esc(j.id)}">Put on ${esc(fmtD(d,{month:'short',day:'numeric'}))}</button>`).join('')}</section>`:''}${cols.map(c=>{const p=c.t.id&&openPunch(c.t.id);return`<section class="col"><header><span class="av" style="--tc:${esc(tcol(c.t.color))};width:28px;height:28px;font-size:11px">${esc(ini(c.t.name))}</span>${esc(c.t.name)}<span class="sp"></span>${p?'<span class="badge ok">On clock</span>':''}<span class="mut sm">${c.js.length}</span></header>${c.js.map(card).join('')||'<div class="mut sm" style="padding:6px">No jobs</div>'}</section>`}).join('')}</div>`
  :`<div class="grid" style="gap:10px">${day.map(j=>jobCard(j,{tech:1})).join('')||`<div class="card">${empty('jobs','No jobs this day','Pick another day or add a job.')}</div>`}</div>${un.length?`<div class="sec">Unscheduled · ${un.length}</div><div class="grid" style="gap:10px">${un.map(j=>`<div>${jobCard(j,{tech:1})}<button class="btn sm" style="margin-top:6px" data-act="schedHere" data-id="${esc(j.id)}">Put on ${esc(fmtD(d,{month:'short',day:'numeric'}))}</button></div>`).join('')}</div>`:''}`}`};
 
 /* ================= JOBS ================= */
@@ -650,13 +658,13 @@ VIEW.job=id=>{const j=S.jobs.get(id);if(!j)return`<div class="card">${empty('job
   <div class="card" style="margin-top:14px"><div class="hd"><h2>Purchase orders</h2><span class="sp"></span><button class="btn sm" data-act="newPo" data-job="${esc(j.id)}">${IC.plus}New PO</button></div>${pos.length?`<div class="list">${pos.map(p=>`<a class="li" href="#po-${esc(p.id)}"><div class="t"><h4>${esc(p.number)} · ${esc(p.vendor||'')}</h4><p>${esc(p.status)}</p></div><div class="end b num">${money(poTot(p))}</div></a>`).join('')}</div>`:'<div class="mut">No POs for this job.</div>'}</div>`}
  if(tab==='money'){const ps=ix().pj[j.id]||[];const ex=ix().ej[j.id]||[];const bd=band(j),mc=mClass(j,k.margin);
   body=`<div class="split"><div class="grid"><div class="card"><div class="hd"><h2>Parts used</h2><span class="mut sm">Your cost</span><span class="sp"></span><button class="btn sm" data-act="addPart" data-id="${esc(j.id)}">${IC.plus}Part</button></div>
-  ${(j.parts||[]).length?`<div class="scroll"><table class="stack"><thead><tr><th>Part #</th><th>Description</th><th>From</th><th>Qty</th><th>Unit cost</th><th class="r">Cost</th><th></th></tr></thead><tbody>${j.parts.map((p,i)=>`<tr><td data-l="Part #" style="width:120px"><input ${B('parts.'+i+'.partNo')} value="${esc(p.partNo)}" aria-label="Part number"></td><td data-l="Description"><input ${B('parts.'+i+'.desc')} value="${esc(p.desc)}" aria-label="Description"></td><td data-l="From" style="width:150px"><input ${B('parts.'+i+'.from')} value="${esc(p.from)}" list="vend" aria-label="From"></td><td data-l="Qty" style="width:80px"><input type="number" step="any" ${B('parts.'+i+'.qty')} value="${esc(p.qty)}" aria-label="Qty"></td><td data-l="Unit cost" style="width:110px"><input type="number" step="0.01" ${B('parts.'+i+'.cost')} value="${esc(p.cost)}" aria-label="Unit cost"></td><td data-l="Cost" class="r num">${money((+p.qty||0)*(+p.cost||0))}</td><td class="r"><button class="btn ghost sm danger" data-act="rmPart" data-id="${esc(j.id)}" data-i="${i}" aria-label="Remove">${IC.x}</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="mut">Parts from the truck or bought for this job. Receipts in the books linked to this job count too.</div>'}
+  ${(j.parts||[]).length?`<div class="scroll"><table class="stack parts"><thead><tr><th>Part #</th><th>Description</th><th>From</th><th>Qty</th><th>Unit cost</th><th class="r">Cost</th><th></th></tr></thead><tbody>${j.parts.map((p,i)=>`<tr><td data-l="Part #" style="width:120px"><input ${B('parts.'+i+'.partNo')} value="${esc(p.partNo)}" aria-label="Part number"></td><td data-l="Description"><input ${B('parts.'+i+'.desc')} value="${esc(p.desc)}" aria-label="Description"></td><td data-l="From" style="width:150px"><input ${B('parts.'+i+'.from')} value="${esc(p.from)}" list="vend" aria-label="From"></td><td data-l="Qty" style="width:80px"><input type="number" step="any" ${B('parts.'+i+'.qty')} value="${esc(p.qty)}" aria-label="Qty"></td><td data-l="Unit cost" style="width:110px"><input type="number" step="0.01" ${B('parts.'+i+'.cost')} value="${esc(p.cost)}" aria-label="Unit cost"></td><td data-l="Cost" class="r num">${money((+p.qty||0)*(+p.cost||0))}</td><td class="r"><button class="btn ghost sm danger" data-act="rmPart" data-id="${esc(j.id)}" data-i="${i}" aria-label="Remove">${IC.x}</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="mut">Parts from the truck or bought for this job. Receipts in the books linked to this job count too.</div>'}
   ${ex.length?`<div class="sm mut" style="margin-top:10px">Linked receipts: ${ex.map(x=>`${esc(x.vendor||x.category)} ${money(x.amount)}`).join(' · ')}</div>`:''}<datalist id="vend">${['Truck stock',...VENDORS].map(v=>`<option value="${esc(v)}">`).join('')}</datalist></div>
   <div class="card"><div class="hd"><h2>Payments</h2><span class="sp"></span><button class="btn sm" data-act="pay" data-id="${esc(j.id)}">${IC.plus}Take payment</button></div>${(j.payments||[]).length?`<div class="list">${j.payments.map((p,i)=>`<div class="li" style="cursor:default"><div class="t"><h4 class="num">${money(p.amount)} · ${esc(p.method)}</h4><p>${esc(fmtD(p.date))}${p.ref?' · '+esc(p.ref):''}</p></div><button class="btn ghost sm danger" data-act="rmPay" data-id="${esc(j.id)}" data-i="${i}" aria-label="Remove">${IC.x}</button></div>`).join('')}</div>`:'<div class="mut">No payments yet.</div>'}</div>
   <div class="card"><div class="hd"><h2>Time on this job</h2><span class="sp"></span><b class="num">${esc(dur(k.lh))}</b></div>${ps.length?`<div class="list">${ps.sort((a,b)=>a.in.localeCompare(b.in)).map(p=>`<div class="li" style="cursor:default"><span class="av" style="--tc:${esc(tm(p.tech).color)}">${esc(ini(tm(p.tech).name))}</span><div class="t"><h4>${esc(tm(p.tech).name)}</h4><p>${esc(fmtD(dOf(p.in)))} · ${esc(tOf(p.in))} – ${p.out?esc(tOf(p.out)):'now'}</p></div><div class="end num">${esc(dur(hrs(p)))}</div></div>`).join('')}</div>`:'<div class="mut">Clock in to this job and the time shows up here.</div>'}</div></div>
   <div class="card"><div class="hd"><h2>Job profit</h2><span class="sp"></span><span class="badge ${mc}">${!bd||!k.rev?'Margin N/A':Math.round(k.margin*100)+'% margin'}</span></div>
   <div class="big" style="color:${k.profit>=0?'var(--ok)':'var(--bad)'}">${money(k.profit,0)}</div><div class="mut sm" style="margin:6px 0 12px">gross profit${bd?` · goal ${bd[0]}%+ for ${esc(bd[2])}`:''}</div>
-  <div class="bar" style="margin-bottom:12px"><i style="width:${Math.max(0,Math.min(100,k.margin*100))}%;background:${mc==='ok'?'var(--ok)':mc==='cu'?'#d99a00':'var(--bad)'}"></i></div>
+  <div class="bar" style="margin-bottom:12px"><i style="width:${Math.max(0,Math.min(100,k.margin*100))}%;background:${mc==='ok'?'var(--ok)':mc==='cu'?'var(--ink3)':'var(--bad)'}"></i></div>
   <div class="cost sm"><div><span>Revenue before tax</span><span class="num">${money(k.rev)}</span></div><div><span>Parts &amp; equipment <span class="badge">${esc(k.cstat)}</span></span><span class="num">−${money(k.parts)}</span></div><div><span>Labor${k.laborEst?' <span class="badge">est.</span>':''}</span><span class="num">−${money(k.labor)}</span></div>${k.fee?`<div><span>Card fees (est.)</span><span class="num">−${money(k.fee)}</span></div>`:''}</div>
   <label class="row sm" style="gap:8px;margin-top:12px;font-weight:700"><input type="checkbox" ${B('costsFinal')} ${j.costsFinal?'checked':''} style="width:22px;min-height:22px"> All parts &amp; receipts entered</label><div class="mut xs" style="margin-top:4px">Until this is ticked, parts use the larger of real costs or the price book estimate.</div></div></div>`}
  if(tab==='notes'){body=`<div class="grid g2"><div class="card"><div class="hd"><h2>Notes</h2></div><label class="f">Tech notes (findings, readings)<textarea ${B('techNotes')} placeholder="Suction 118 psi, liquid 365 psi, SH 9°F…" style="min-height:120px">${esc(j.techNotes)}</textarea></label><label class="f" style="margin-top:12px">Office notes (not on invoice)<textarea ${B('officeNotes')}>${esc(j.officeNotes)}</textarea></label></div>
@@ -668,7 +676,7 @@ VIEW.job=id=>{const j=S.jobs.get(id);if(!j)return`<div class="card">${empty('job
 /* ================= CUSTOMERS ================= */
 VIEW.customers=()=>{const q=ui.custQ.toLowerCase();let cs=all('customers').sort((a,b)=>String(a.name).localeCompare(b.name));if(q)cs=cs.filter(c=>[c.name,c.phone,c.email,c.address,c.city].join(' ').toLowerCase().includes(q));
  return`<div class="toolbar"><input id="cq" type="search" placeholder="Search name, phone, address" value="${esc(ui.custQ)}" style="max-width:340px"><span class="sp"></span><span class="mut sm">${all('customers').length} customers · ${all('customers').filter(c=>c.member).length} members</span><button class="btn pri" data-act="custEdit">${IC.plus}New customer</button></div>
- <div class="card">${cs.length?`<div class="list">${cs.map(c=>`<a class="li" href="#customer-${esc(c.id)}"><span class="av" style="--tc:${c.member?'#15803d':'#64748b'}">${esc(ini(c.name))}</span><div class="t"><h4>${esc(c.name)}${sampleTag(c)}</h4><p>${esc([c.address,c.city].filter(Boolean).join(', ')||c.phone||'')}</p></div><div class="end">${c.member?'<span class="badge ok">Member</span>':''}<div class="xs mut">${(c.equipment||[]).length} unit${(c.equipment||[]).length==1?'':'s'}</div></div></a>`).join('')}</div>`:empty('people','No customers yet','Add one here or when you create a job.')}</div>`};
+ <div class="card">${cs.length?`<div class="list">${cs.map(c=>`<a class="li" href="#customer-${esc(c.id)}"><span class="av" style="--tc:${c.member?'#e11d2e':'#3d3d3d'}">${esc(ini(c.name))}</span><div class="t"><h4>${esc(c.name)}${sampleTag(c)}</h4><p>${esc([c.address,c.city].filter(Boolean).join(', ')||c.phone||'')}</p></div><div class="end">${c.member?'<span class="badge ok">Member</span>':''}<div class="xs mut">${(c.equipment||[]).length} unit${(c.equipment||[]).length==1?'':'s'}</div></div></a>`).join('')}</div>`:empty('people','No customers yet','Add one here or when you create a job.')}</div>`};
 VIEW.customer=id=>{const c=S.customers.get(id);if(!c)return`<div class="card">${empty('people','Customer not found','','<a class="btn" href="#customers">Back</a>')}</div>`;
  const js=jobsSorted().filter(j=>j.customerId===id);const B=f=>`data-b="customers|${esc(id)}|${f}"`;const paid=js.reduce((a,j)=>a+calc(j).paid,0);
  return`<div class="jobhead"><a class="iconbtn" href="#customers" aria-label="Customers">${IC.back}</a><div style="flex:1"><h2>${esc(c.name)}</h2><div class="mut">${esc([c.address,c.city].filter(Boolean).join(', '))}</div></div><div class="row">${c.phone?`<a class="btn sm" href="tel:${esc(c.phone)}">${IC.phone}Call</a>`:''}${c.address?`<a class="btn sm" href="${esc(mapUrl(c))}" target="_blank" rel="noopener">${IC.pin}Map</a>`:''}<button class="btn pri sm" data-act="newJob" data-cust="${esc(id)}">${IC.plus}New job</button></div></div>
@@ -687,7 +695,7 @@ VIEW.timesheets=()=>{const wk=ui.tsWeek,days=[...Array(7)].map((_,i)=>addDays(wk
  const ps=all('punches').filter(p=>dOf(p.in)>=wk&&dOf(p.in)<addDays(wk,7)).sort((a,b)=>a.in.localeCompare(b.in));
  return`<div class="toolbar"><button class="iconbtn" data-act="tsw" data-n="-7" aria-label="Previous week">${IC.back}</button><b>Week of ${esc(fmtD(wk,{month:'long',day:'numeric'}))}</b><button class="iconbtn" data-act="tsw" data-n="7" aria-label="Next week">${IC.fwd}</button><button class="btn sm" data-act="tsw" data-n="0">This week</button><span class="sp"></span><button class="btn" data-act="punchEdit" data-any="1">${IC.plus}Add punch</button><button class="btn" data-act="csv" data-k="hours">${IC.dl}Export</button></div>
  ${long.length?`<div class="card" style="border-color:var(--cu);margin-bottom:14px"><b>Forgot to clock out?</b> ${long.map(p=>`${esc(tm(p.tech).name)} since ${esc(fmtD(dOf(p.in)))} ${esc(tOf(p.in))} <button class="btn sm" data-act="punchEdit" data-id="${esc(p.id)}">Fix</button>`).join(' ')}</div>`:''}
- <div class="card"><div class="scroll"><table><thead><tr><th>Team member</th>${days.map(d=>`<th class="r">${esc(fmtD(d,{weekday:'short',day:'numeric'}))}</th>`).join('')}<th class="r">Total</th><th class="r">Reg</th><th class="r">OT</th></tr></thead><tbody>${T.map(t=>{const hs=days.map(d=>H(t.id,d)),tot=hs.reduce((a,b)=>a+b,0);return`<tr><td><span class="row" style="gap:8px;flex-wrap:nowrap"><span class="av" style="--tc:${esc(t.color)};width:28px;height:28px;font-size:11px">${esc(ini(t.name))}</span><b>${esc(t.name)}</b></span></td>${hs.map(h=>`<td class="r num${h?'':' mut'}">${h?h.toFixed(2):'–'}</td>`).join('')}<td class="r num b">${tot.toFixed(2)}</td><td class="r num">${Math.min(tot,ot).toFixed(2)}</td><td class="r num" style="color:${tot>ot?'var(--cu-ink)':''}">${Math.max(0,tot-ot).toFixed(2)}</td></tr>`}).join('')}</tbody></table></div></div>
+ <div class="card"><div class="scroll"><table><thead><tr><th>Team member</th>${days.map(d=>`<th class="r">${esc(fmtD(d,{weekday:'short',day:'numeric'}))}</th>`).join('')}<th class="r">Total</th><th class="r">Reg</th><th class="r">OT</th></tr></thead><tbody>${T.map(t=>{const hs=days.map(d=>H(t.id,d)),tot=hs.reduce((a,b)=>a+b,0);return`<tr><td><span class="row" style="gap:8px;flex-wrap:nowrap"><span class="av" style="--tc:${esc(tcol(t.color))};width:28px;height:28px;font-size:11px">${esc(ini(t.name))}</span><b>${esc(t.name)}</b></span></td>${hs.map(h=>`<td class="r num${h?'':' mut'}">${h?h.toFixed(2):'–'}</td>`).join('')}<td class="r num b">${tot.toFixed(2)}</td><td class="r num">${Math.min(tot,ot).toFixed(2)}</td><td class="r num" style="color:${tot>ot?'var(--cu-ink)':''}">${Math.max(0,tot-ot).toFixed(2)}</td></tr>`}).join('')}</tbody></table></div></div>
  <div class="card" style="margin-top:14px"><div class="hd"><h2>Punches</h2></div>${ps.length?`<div class="list">${ps.map(x=>`<div class="li" data-act="punchEdit" data-id="${esc(x.id)}"><span class="av" style="--tc:${esc(tm(x.tech).color)};width:30px;height:30px;font-size:11px">${esc(ini(tm(x.tech).name))}</span><div class="t"><h4>${esc(tm(x.tech).name)} · ${esc(fmtD(dOf(x.in)))}</h4><p>${esc(tOf(x.in))} – ${x.out?esc(tOf(x.out)):'now'} · ${x.jobId?'Job #'+esc(S.jobs.get(x.jobId)?.num||'?'):'Shop / drive'}</p></div><div class="end num b">${hrs(x).toFixed(2)}</div></div>`).join('')}</div>`:'<div class="mut">No punches this week.</div>'}</div>`};
 function periodOf(d){const c=cfg();if(c.payPeriod==='biweekly'){const a=monday(c.payAnchor||d);const diff=Math.floor((pd(d)-pd(a))/864e5);return[addDays(a,Math.floor(diff/14)*14),14]}return[monday(d),7]}
 function payCalc(start,len){const c=cfg();const rec=S.payroll.get(start)||{};const rows=team().filter(t=>t.role!=='Owner').map(t=>{const rate=+t.rate||0,bonus=+(rec.bonus?.[t.id])||0;const wks=[];for(let w=0;w<len;w+=7)wks.push(weekHours(t.id,addDays(start,w)));const tot=wks.reduce((a,b)=>a+b,0);let reg=0,ot=0,prem=0;
@@ -695,7 +703,7 @@ function payCalc(start,len){const c=cfg();const rec=S.payroll.get(start)||{};con
 VIEW.payroll=()=>{const c=cfg();if(!ui.payStart)ui.payStart=periodOf(addDays(today(),-1))[0];const[start,len]=periodOf(ui.payStart),end=addDays(start,len-1);const{rows,rec}=payCalc(start,len);const G=rows.reduce((a,r)=>a+r.gross,0),H=rows.reduce((a,r)=>a+r.reg+r.ot,0);const hist=all('payroll').filter(p=>p.paid).sort((a,b)=>b.id.localeCompare(a.id)).slice(0,8);
  return`<div class="toolbar"><button class="iconbtn" data-act="payw" data-n="-${len}" aria-label="Previous">${IC.back}</button><b>${esc(fmtD(start,{month:'short',day:'numeric'}))} – ${esc(fmtD(end,{month:'short',day:'numeric',year:'numeric'}))}</b><button class="iconbtn" data-act="payw" data-n="${len}" aria-label="Next">${IC.fwd}</button><span class="mut sm">${c.payPeriod==='biweekly'?'Every 2 weeks':'Weekly'} · OT after ${esc(c.otAfter)} hrs at 1.5×</span><span class="sp"></span>${rec.paid?`<span class="badge ok">Paid ${esc(fmtD(dOf(rec.paidAt)))}</span>`:`<button class="btn pri" data-act="payDone" data-s="${esc(start)}" ${rows.length?'':'disabled'}>Mark period paid</button>`}</div>
  <div class="grid g4" style="margin-bottom:14px"><div class="card kpi"><b>${money(G,0)}</b><span>Gross wages</span></div><div class="card kpi"><b>${H.toFixed(1)}</b><span>Hours</span></div><div class="card kpi"><b>${rows.reduce((a,r)=>a+r.ot,0).toFixed(1)}</b><span>Overtime hours</span></div><div class="card kpi"><b>${money(G*(1+c.burden/100),0)}</b><span>With ${esc(c.burden)}% burden</span></div></div>
- <div class="card">${rows.length?`<div class="scroll"><table class="stack"><thead><tr><th>Team member</th><th class="r">Rate</th><th class="r">Regular</th><th class="r">OT</th><th class="r">Bonus</th><th class="r">Gross</th></tr></thead><tbody>${rows.map(r=>`<tr><td data-l="Name"><b>${esc(r.t.name)}</b><div class="mut sm">${esc(r.t.role||'')}</div></td><td data-l="Rate" class="r num">${money(r.rate)}</td><td data-l="Regular" class="r num">${r.reg.toFixed(2)}</td><td data-l="OT" class="r num">${r.ot.toFixed(2)}</td><td data-l="Bonus" class="r" style="width:130px">${rec.paid?money(r.bonus):`<input type="number" step="0.01" min="0" data-pb="${esc(start)}|${esc(r.t.id)}" value="${esc(rec.bonus?.[r.t.id]??'')}" placeholder="0.00" style="text-align:right">`}</td><td data-l="Gross" class="r num b">${money(r.gross)}</td></tr>`).join('')}</tbody></table></div>`:empty('clock','No hours in this period','Hours come from the time clock.')}</div>
+ <div class="card">${rows.length?`<div class="scroll"><table class="stack"><thead><tr><th>Team member</th><th class="r">Rate</th><th class="r">Regular</th><th class="r">OT</th><th class="r">Bonus</th><th class="r">Gross</th></tr></thead><tbody>${rows.map(r=>`<tr><td data-l="Name"><b>${esc(r.t.name)}</b><div class="mut sm">${esc(r.t.role||'')}</div></td><td data-l="Rate" class="r num">${money(r.rate)}</td><td data-l="Regular" class="r num">${r.reg.toFixed(2)}</td><td data-l="OT" class="r num">${r.ot.toFixed(2)}</td><td data-l="Bonus" class="r bonus">${rec.paid?money(r.bonus):`<input type="number" step="0.01" min="0" data-pb="${esc(start)}|${esc(r.t.id)}" value="${esc(rec.bonus?.[r.t.id]??'')}" placeholder="0.00" style="text-align:right">`}</td><td data-l="Gross" class="r num b">${money(r.gross)}</td></tr>`).join('')}</tbody></table></div>`:empty('clock','No hours in this period','Hours come from the time clock.')}</div>
  <p class="mut sm">Bonuses raise that week's overtime rate, as federal overtime rules require. Owners aren't on payroll. Gross pay only: withholding and payroll taxes go through your payroll provider. Marking paid adds gross wages to the books.</p>
  ${hist.length?`<div class="card"><div class="hd"><h2>Paid periods</h2></div><div class="list">${hist.map(p=>`<div class="li" data-act="payOpen" data-s="${esc(p.id)}"><div class="t"><h4>${esc(fmtD(p.id,{month:'short',day:'numeric'}))} – ${esc(fmtD(p.end,{month:'short',day:'numeric'}))}</h4></div><div class="end b num">${money(p.gross)}</div></div>`).join('')}</div></div>`:''}`};
 
@@ -707,8 +715,8 @@ VIEW.books=()=>{const[a,b,lbl]=range(ui.booksR);const inR=d=>d&&d>=a&&d<=b;const
  const done=all('jobs').filter(j=>['Done','Invoiced','Paid'].includes(j.status)&&inR(j.date)).map(j=>[j,calc(j)]);const inst=done.filter(x=>x[0].type==='Install');const gp=done.reduce((s,x)=>s+x[1].profit,0),rev=done.reduce((s,x)=>s+x[1].rev,0);
  const ar=all('jobs').filter(j=>['Done','Invoiced'].includes(j.status)).map(j=>[j,calc(j)]).filter(x=>x[1].bal>0.005);
  return`<div class="toolbar"><div class="seg">${['month','last','qtr','ytd','all'].map(k=>`<button class="${ui.booksR===k?'on':''}" data-act="br" data-k="${k}">${esc(range(k)[2])}</button>`).join('')}</div><span class="sp"></span><button class="btn" data-act="csv" data-k="books">${IC.dl}Export</button><button class="btn pri" data-act="expEdit">${IC.plus}Expense</button></div>
- <div class="grid g4" style="margin-bottom:14px"><div class="card kpi" style="background:var(--navy);color:#fff;border-color:var(--navy)"><b>${m0(inc-out)}</b><span style="color:#b8c6d8">Net cash · ${esc(lbl.toLowerCase())}</span></div><div class="card kpi"><b style="color:var(--ok)">${m0(inc)}</b><span>Money in</span></div><div class="card kpi"><b>${m0(out)}</b><span>Money out</span></div><div class="card kpi"><b>${rev?Math.round(gp/rev*100)+'%':'–'}</b><span>Job margin · ${m0(gp)}</span></div></div>
- <div class="grid g2" style="margin-bottom:14px"><div class="card"><div class="hd"><h2>Where the money went</h2></div>${catRows.length?catRows.map(([k,v])=>`<div style="margin-bottom:10px"><div class="row sm"><span>${esc(k)}</span><span class="sp"></span><b class="num">${money(v,0)}</b></div><div class="bar"><i style="width:${v/maxC*100}%;background:${k==='Payroll'?'var(--navy)':'var(--cu)'}"></i></div></div>`).join(''):empty('money','No expenses yet','Add receipts as you go.')}</div>
+ <div class="grid g4" style="margin-bottom:14px"><div class="card kpi" style="background:var(--navy);color:#fff;border-color:var(--navy-line)"><b>${m0(inc-out)}</b><span style="color:#a3a3a3">Net cash · ${esc(lbl.toLowerCase())}</span></div><div class="card kpi"><b style="color:var(--ok)">${m0(inc)}</b><span>Money in</span></div><div class="card kpi"><b>${m0(out)}</b><span>Money out</span></div><div class="card kpi"><b>${rev?Math.round(gp/rev*100)+'%':'–'}</b><span>Job margin · ${m0(gp)}</span></div></div>
+ <div class="grid g2" style="margin-bottom:14px"><div class="card"><div class="hd"><h2>Where the money went</h2></div>${catRows.length?catRows.map(([k,v])=>`<div style="margin-bottom:10px"><div class="row sm"><span>${esc(k)}</span><span class="sp"></span><b class="num">${money(v,0)}</b></div><div class="bar"><i style="width:${v/maxC*100}%;background:${k==='Payroll'?'var(--ink)':'var(--ink2)'}"></i></div></div>`).join(''):empty('money','No expenses yet','Add receipts as you go.')}</div>
  <div class="card"><div class="hd"><h2>Owed to you</h2><span class="sp"></span><b class="num">${money(ar.reduce((s,x)=>s+x[1].bal,0))}</b></div>${ar.length?`<div class="list">${ar.map(([j,k])=>`<a class="li" href="#job-${esc(j.id)}"><div class="t"><h4>${esc(cust(j.customerId).name)}</h4><p>#${esc(j.num)} · ${esc(fmtD(j.date))}</p></div><div class="end b num">${money(k.bal)}</div></a>`).join('')}</div>`:'<div class="mut">Nobody owes you money.</div>'}</div></div>
  <div class="card" style="margin-bottom:14px"><div class="hd"><h2>Install profit</h2></div>${inst.length?`<div class="scroll"><table class="stack"><thead><tr><th>Job</th><th class="r">Sold</th><th class="r">Equipment &amp; parts</th><th class="r">Labor</th><th class="r">Profit</th><th class="r">Margin</th></tr></thead><tbody>${inst.map(([j,k])=>`<tr class="go" data-go="#job-${esc(j.id)}"><td data-l="Job"><b>${esc(cust(j.customerId).name)}</b><div class="mut sm">#${esc(j.num)} · ${esc((j.lines||[])[0]?.desc||'')}</div></td><td data-l="Sold" class="r num">${money(k.rev,0)}</td><td data-l="Parts" class="r num">${money(k.parts,0)}</td><td data-l="Labor" class="r num">${money(k.labor,0)}</td><td data-l="Profit" class="r num b">${money(k.profit,0)}</td><td data-l="Margin" class="r"><span class="badge ${mClass(j,k.margin)}">${Math.round(k.margin*100)}%</span></td></tr>`).join('')}</tbody></table></div>`:'<div class="mut">No finished installs in this range.</div>'}</div>
  <div class="card"><div class="hd"><h2>Expenses</h2></div>${exs.length?`<div class="list">${exs.map(x=>`<div class="li" data-act="expEdit" data-id="${esc(x.id)}"><div class="t"><h4>${esc(x.vendor)}${sampleTag(x)}</h4><p>${esc(fmtD(x.date))} · ${esc(x.category)}${x.po?' · '+esc(x.po):''}${x.jobId&&S.jobs.get(x.jobId)?' · Job #'+esc(S.jobs.get(x.jobId).num):''}</p></div><div class="end b num">${money(x.amount)}</div></div>`).join('')}</div>`:empty('money','No expenses in this range','')}</div>`};
@@ -719,7 +727,7 @@ VIEW.pos=()=>{const ps=all('pos').filter(p=>!ui.posF||p.status===ui.posF).sort((
  return`<div class="toolbar"><div class="seg">${['','Draft','Ordered','Received'].map(k=>`<button class="${ui.posF===k?'on':''}" data-act="pf" data-k="${k}">${k||'All'}</button>`).join('')}</div><span class="sp"></span><button class="btn pri" data-act="newPo">${IC.plus}New PO</button></div>
  <div class="card">${ps.length?`<div class="list">${ps.map(p=>`<a class="li" href="#po-${esc(p.id)}">${art('truck','a56')}<div class="t"><h4>${esc(p.number)} · ${esc(p.vendor||'No vendor')}${sampleTag(p)}</h4><p>${esc(fmtD(p.date))} · ${p.jobId&&S.jobs.get(p.jobId)?'Job #'+esc(S.jobs.get(p.jobId).num):'Truck stock'}</p></div><div class="end"><span class="badge ${p.status==='Received'?'ok':p.status==='Ordered'?'cu':''}">${esc(p.status)}</span><div class="b num">${money(poTot(p))}</div></div></a>`).join('')}</div>`:empty('money','No purchase orders','Create one when you order parts for a job.')}</div>`};
 VIEW.po=id=>{const p=S.pos.get(id);if(!p)return`<div class="card">${empty('money','PO not found','','<a class="btn" href="#pos">Back</a>')}</div>`;const B=f=>`data-b="pos|${esc(id)}|${f}"`;const jobs=jobsSorted().filter(j=>j.status!=='Canceled').map(j=>[j.id,'#'+j.num+' · '+cust(j.customerId).name]);const x=p.expenseId&&S.expenses.get(p.expenseId);
- return`<div class="jobhead"><a class="iconbtn" href="#pos" aria-label="Purchase orders">${IC.back}</a><div style="flex:1"><h2>${esc(p.number)}</h2><div class="mut">${esc(p.vendor||'')}</div></div><button class="btn" data-act="copyPo" data-id="${esc(id)}">${IC.copy}Copy for supplier</button>${p.status==='Received'&&!x?`<button class="btn pri" data-act="poBooks" data-id="${esc(id)}">Add to books</button>`:''}</div>
+ return`<div class="jobhead"><a class="iconbtn" href="#pos" aria-label="Purchase orders">${IC.back}</a><div style="flex:1;min-width:0"><h2 style="white-space:nowrap">${esc(p.number)}</h2><div class="mut">${esc(p.vendor||'')}</div></div><button class="btn" data-act="copyPo" data-id="${esc(id)}">${IC.copy}<span class="lbl-long">Copy for supplier</span><span class="lbl-short">Copy</span></button>${p.status==='Received'&&!x?`<button class="btn pri" data-act="poBooks" data-id="${esc(id)}">Add to books</button>`:''}</div>
  <div class="split"><div class="grid"><div class="card"><div class="grid g3" style="gap:12px"><label class="f">Vendor<input ${B('vendor')} value="${esc(p.vendor)}" list="vend2"></label><label class="f">Date<input type="date" ${B('date')} value="${esc(p.date)}"></label><label class="f">Status<select ${B('status')}>${opts(['Draft','Ordered','Received','Canceled'],p.status)}</select></label><label class="f">For job<select ${B('jobId')}>${opts(jobs,p.jobId,'Truck stock')}</select></label><label class="f">Vendor order / invoice #<input ${B('inv')} value="${esc(p.inv)}"></label><label class="f">Ordered by<select ${B('by')}>${opts(team().map(t=>[t.id,t.name]),p.by,'—')}</select></label></div><datalist id="vend2">${VENDORS.map(v=>`<option value="${esc(v)}">`).join('')}</datalist></div>
  <div class="card"><div class="hd"><h2>Items</h2><span class="sp"></span><button class="btn sm" data-act="poItem" data-id="${esc(id)}">${IC.plus}Item</button></div>${(p.items||[]).length?`<div class="scroll"><table class="stack"><thead><tr><th>Part #</th><th>Description</th><th>Qty</th><th>Unit cost</th><th class="r">Total</th><th></th></tr></thead><tbody>${p.items.map((it,i)=>`<tr><td data-l="Part #" style="width:130px"><input ${B('items.'+i+'.partNo')} value="${esc(it.partNo)}" aria-label="Part number"></td><td data-l="Description"><input ${B('items.'+i+'.desc')} value="${esc(it.desc)}" aria-label="Description"></td><td data-l="Qty" style="width:80px"><input type="number" step="any" ${B('items.'+i+'.qty')} value="${esc(it.qty)}" aria-label="Qty"></td><td data-l="Unit cost" style="width:110px"><input type="number" step="0.01" ${B('items.'+i+'.cost')} value="${esc(it.cost)}" aria-label="Unit cost"></td><td data-l="Total" class="r num">${money((+it.qty||0)*(+it.cost||0))}</td><td class="r"><button class="btn ghost sm danger" data-act="rmPoItem" data-id="${esc(id)}" data-i="${i}" aria-label="Remove">${IC.x}</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="mut">No items yet.</div>'}</div></div>
  <div class="grid"><div class="card"><div class="cost"><div><span>Items</span><span class="num">${money((p.items||[]).reduce((a,i)=>a+(+i.qty||0)*(+i.cost||0),0))}</span></div><div><span>Tax</span><input type="number" step="0.01" ${B('tax')} value="${esc(p.tax||'')}" placeholder="0.00" style="width:110px;min-height:36px;text-align:right"></div><div><span>Freight</span><input type="number" step="0.01" ${B('ship')} value="${esc(p.ship||'')}" placeholder="0.00" style="width:110px;min-height:36px;text-align:right"></div><div><b>Total</b><b class="big" style="font-size:26px">${money(poTot(p))}</b></div></div>
@@ -727,7 +735,7 @@ VIEW.po=id=>{const p=S.pos.get(id);if(!p)return`<div class="card">${empty('money
 
 /* ================= SETTINGS & MORE ================= */
 VIEW.settings=()=>{const c=cfg();const B=f=>`data-b="settings|main|${f}"`;const n=COLS.reduce((a,k)=>a+all(k).filter(o=>o.sample).length,0);
- return`<div class="split"><div class="grid"><div class="card"><div class="hd"><h2>Team</h2><span class="sp"></span><button class="btn pri sm" data-act="teamEdit">${IC.plus}Add person</button></div>${team().length?`<div class="list">${team().map(t=>`<div class="li" data-act="teamEdit" data-id="${esc(t.id)}"><span class="av" style="--tc:${esc(t.color)}">${esc(ini(t.name))}</span><div class="t"><h4>${esc(t.name)}${sampleTag(t)}</h4><p>${esc(t.role)} · ${money(t.rate)}/hr${t.email?' · '+esc(t.email):''}</p></div><div class="end">${t.active===false?'<span class="badge">Inactive</span>':'<span class="badge ok">Active</span>'}</div></div>`).join('')}</div>`:empty('people','No team yet','')}</div>
+ return`<div class="split"><div class="grid"><div class="card"><div class="hd"><h2>Team</h2><span class="sp"></span><button class="btn pri sm" data-act="teamEdit">${IC.plus}Add person</button></div>${team().length?`<div class="list">${team().map(t=>`<div class="li" data-act="teamEdit" data-id="${esc(t.id)}"><span class="av" style="--tc:${esc(tcol(t.color))}">${esc(ini(t.name))}</span><div class="t"><h4>${esc(t.name)}${sampleTag(t)}</h4><p>${esc(t.role)} · ${money(t.rate)}/hr${t.email?' · '+esc(t.email):''}</p></div><div class="end">${t.active===false?'<span class="badge">Inactive</span>':'<span class="badge ok">Active</span>'}</div></div>`).join('')}</div>`:empty('people','No team yet','')}</div>
  <div class="card"><div class="hd"><h2>Company</h2><span class="mut sm">On invoices</span></div><div class="grid g2" style="gap:12px"><label class="f">Company<input ${B('company')} value="${esc(c.company)}"></label><label class="f">Tagline<input ${B('tagline')} value="${esc(c.tagline)}"></label><label class="f">Phone<input ${B('phone')} value="${esc(c.phone)}"></label><label class="f">Email<input ${B('email')} value="${esc(c.email)}"></label><label class="f">License #<input ${B('license')} value="${esc(c.license)}"></label><label class="f">City<input ${B('address')} value="${esc(c.address)}"></label></div><label class="f" style="margin-top:12px">Invoice terms<textarea ${B('terms')}>${esc(c.terms)}</textarea></label></div></div>
  <div class="grid"><div class="card"><div class="hd"><h2>Money</h2></div><div class="grid" style="gap:12px"><label class="f">Tax on parts-only sales (%)<input type="number" step="0.01" min="0" ${B('retailRate')} value="${esc(c.retailRate)}"><span class="xs mut" style="font-weight:500">Residential jobs are lump-sum with no tax to the customer. Have a Texas CPA confirm.</span></label><label class="f">Card fee (%)<input type="number" step="0.1" ${B('cardFee')} value="${esc(c.cardFee)}"></label><label class="f">Labor burden (%)<input type="number" step="1" ${B('burden')} value="${esc(c.burden)}"></label>
  <div class="grid g2" style="gap:12px"><label class="f">Tech wage (estimates)<input type="number" step="0.5" ${B('techWage')} value="${esc(c.techWage)}"></label><label class="f">Helper wage<input type="number" step="0.5" ${B('helperWage')} value="${esc(c.helperWage)}"></label><label class="f">Pay period<select ${B('payPeriod')}>${opts([['weekly','Weekly'],['biweekly','Every 2 weeks']],c.payPeriod)}</select></label><label class="f">OT after (hrs/wk)<input type="number" ${B('otAfter')} value="${esc(c.otAfter)}"></label></div></div></div>
@@ -756,7 +764,7 @@ async function download(name,data){const type=/\.json$/.test(name)?'application/
 
 /* ================= actions ================= */
 const A={};A.close=closeSheet;A.goClock=()=>{location.hash='#clock'};
-A.pickMe=()=>{const T=team(1);sheet('Who\'s using this phone?',T.length?`<div class="list">${T.map(t=>`<div class="li" data-act="setMe" data-id="${esc(t.id)}"><span class="av" style="--tc:${esc(t.color)}">${esc(ini(t.name))}</span><div class="t"><h4>${esc(t.name)}</h4><p>${esc(t.role)}</p></div>${meT()?.id===t.id?'<span class="badge ok">You</span>':''}</div>`).join('')}</div>`:empty('people','No team yet','Add yourself under Team & settings.'))};
+A.pickMe=()=>{const T=team(1);sheet('Who\'s using this phone?',T.length?`<div class="list">${T.map(t=>`<div class="li" data-act="setMe" data-id="${esc(t.id)}"><span class="av" style="--tc:${esc(tcol(t.color))}">${esc(ini(t.name))}</span><div class="t"><h4>${esc(t.name)}</h4><p>${esc(t.role)}</p></div>${meT()?.id===t.id?'<span class="badge ok">You</span>':''}</div>`).join('')}</div>`:empty('people','No team yet','Add yourself under Team & settings.'))};
 A.setMe=e=>{me=e.dataset.id;lsSet('wb-me',me);closeSheet();dirty()};
 function clockIn(jobId){const m=meT();if(!m)return toast('Add yourself to the team first',1);if(openPunch(m.id))return toast('You\'re already clocked in');
  put('punches',{id:uid(),tech:m.id,in:new Date().toISOString(),out:null,jobId:jobId||'',note:''});const j=jobId&&S.jobs.get(jobId);if(j&&['Unscheduled','Scheduled','Dispatched'].includes(j.status)){const o=clone(j);o.status='On site';stamp(o);if(!o.tech)o.tech=m.id;put('jobs',o)}toast('Clocked in at '+tOf(new Date().toISOString()))}
@@ -803,7 +811,7 @@ A.addOpt=e=>{const j=clone(S.jobs.get(e.dataset.id));(j.options=j.options||[]).p
 A.rmOpt=e=>{const j=clone(S.jobs.get(e.dataset.id));j.options.splice(+e.dataset.i,1);if(j.chosen===+e.dataset.i)delete j.chosen;put('jobs',j)};
 A.rmOptLine=e=>{const j=clone(S.jobs.get(e.dataset.id));j.options[+e.dataset.i].lines.splice(+e.dataset.li,1);put('jobs',j)};
 A.present=e=>{const j=S.jobs.get(e.dataset.id);const c=cust(j.customerId);
- sheet('Options for '+c.name,`<div class="gbb present">${(j.options||[]).map((o,i)=>{const tot=(o.lines||[]).reduce((a,l)=>a+(+l.qty||0)*(+l.price||0),0);const p=PBI[o.lines?.[0]?.code];return`<div class="gopt${j.chosen===i?' pick':''}"><span class="badge ${['','cu','ok'][i]||''}">${esc(o.name)}</span>${art(artKey(o.lines?.[0]?.code),'a120')}<h3 style="font-size:20px;font-weight:800">${esc((o.lines?.[0]?.desc||'').replace(/^(Good|Better|Best): /,''))}</h3><div class="mut sm">${esc(p?.includes||'')}</div>${(o.lines||[]).length>1?`<div class="sm b">Also included</div><ul style="margin:0;padding-left:18px" class="sm">${o.lines.slice(1).map(l=>`<li>${esc(l.desc)}</li>`).join('')}</ul>`:''}<div class="big" style="margin-top:auto">${m0(tot)}</div><button class="btn pri lg" data-act="choose" data-id="${esc(j.id)}" data-i="${i}">Choose ${esc(o.name)}</button></div>`}).join('')}</div><div class="mut sm">Upfront prices. Every system install includes a room-by-room load calculation.</div>`,'',{wide:1})};
+ sheet('Options for '+c.name,`<div class="gbb present">${(j.options||[]).map((o,i)=>{const tot=(o.lines||[]).reduce((a,l)=>a+(+l.qty||0)*(+l.price||0),0);const p=PBI[o.lines?.[0]?.code];return`<div class="gopt${j.chosen===i?' pick':''}"><span class="badge ${['','cu','ok'][i]||''}">${esc(o.name)}</span>${art(artKey(o.lines?.[0]?.code),'a120')}<h3 style="font-size:20px;font-weight:800">${esc(cap1((o.lines?.[0]?.desc||'').replace(/^(Good|Better|Best): /,'')))}</h3><div class="mut sm">${esc(p?.includes||'')}</div>${(o.lines||[]).length>1?`<div class="sm b">Also included</div><ul style="margin:0;padding-left:18px" class="sm">${o.lines.slice(1).map(l=>`<li>${esc(l.desc)}</li>`).join('')}</ul>`:''}<div class="big" style="margin-top:auto">${m0(tot)}</div><button class="btn pri lg" data-act="choose" data-id="${esc(j.id)}" data-i="${i}">Choose ${esc(o.name)}</button></div>`}).join('')}</div><div class="mut sm">Upfront prices. Every system install includes a room-by-room load calculation.</div>`,'',{wide:1})};
 A.choose=e=>{const j=clone(S.jobs.get(e.dataset.id));const i=+e.dataset.i;j.chosen=i;j.lines=clone(j.options[i].lines);if(j.type==='Estimate')j.type='Install';put('jobs',j);closeSheet();toast(j.options[i].name+' chosen · price moved to the job')};
 A.pay=e=>{const j=S.jobs.get(e.dataset.id);const k=calc(j);sheet('Take payment · #'+j.num,`<div class="big" style="text-align:center;margin:6px 0">${money(k.bal>0?k.bal:0)}</div><div class="mut" style="text-align:center">balance due</div><div class="grid g2" style="gap:12px"><label class="f">Amount<input type="number" step="0.01" name="amount" value="${k.bal>0?k.bal.toFixed(2):''}" autofocus></label><label class="f">Method<select name="method">${opts(PAYM,'Card')}</select></label><label class="f">Check # / reference<input name="ref"></label><label class="f">Date<input type="date" name="date" value="${today()}"></label></div><div class="mut sm">Run the card in your card reader first, then record it here. This app doesn't charge cards.</div>`,`<button class="btn" data-act="close">Cancel</button><button class="btn pri" data-act="addPay" data-id="${esc(j.id)}">Record payment</button>`)};
 A.addPay=e=>{const f=fd($('#sheet'));if(!(+f.amount>0))return toast('Enter an amount',1);const j=clone(S.jobs.get(e.dataset.id));(j.payments=j.payments||[]).push({id:uid(),amount:r2(f.amount),method:f.method,ref:f.ref,date:f.date||today()});const k=calc(j);if(k.bal<=0.005&&j.status!=='Canceled'){j.status='Paid';stamp(j)}put('jobs',j);closeSheet();toast('Payment recorded')};
@@ -827,7 +835,7 @@ A.eqEdit=e=>{const c=S.customers.get(e.dataset.id);const i=e.dataset.i;const q=i
 A.eqSave=e=>{const c=clone(S.customers.get(e.dataset.id));const f=fd($('#sheet'));c.equipment=c.equipment||[];if(e.dataset.i!=null)c.equipment[+e.dataset.i]=f;else c.equipment.push(f);put('customers',c);closeSheet()};
 A.eqDel=e=>{const c=clone(S.customers.get(e.dataset.id));c.equipment.splice(+e.dataset.i,1);put('customers',c);closeSheet()};
 A.teamEdit=e=>{const t=e.dataset.id?S.team.get(e.dataset.id):{role:team().length?'Tech':'Owner',rate:28,color:COLORS[team().length%COLORS.length],active:true};
- sheet(e.dataset.id?'Edit '+t.name:'Add team member',`<div class="grid g2" style="gap:12px"><label class="f">Name<input name="name" value="${esc(t.name)}" autofocus></label><label class="f">Role<select name="role">${opts(ROLES,t.role)}</select></label><label class="f">Hourly pay rate<input type="number" step="0.25" name="rate" value="${esc(t.rate)}"></label><label class="f">Phone<input type="tel" name="phone" value="${esc(t.phone)}"></label><label class="f">Sign-in email<input type="email" name="email" value="${esc(t.email)}"></label><label class="f">Color<select name="color">${opts(COLORS.map((c,i)=>[c,['Copper','Blue','Green','Purple','Pink','Gold','Teal','Gray'][i]]),t.color)}</select></label><label class="f">Status<select name="active">${opts([['1','Active'],['0','Inactive']],t.active===false?'0':'1')}</select></label></div>`,
+ sheet(e.dataset.id?'Edit '+t.name:'Add team member',`<div class="grid g2" style="gap:12px"><label class="f">Name<input name="name" value="${esc(t.name)}" autofocus></label><label class="f">Role<select name="role">${opts(ROLES,t.role)}</select></label><label class="f">Hourly pay rate<input type="number" step="0.25" name="rate" value="${esc(t.rate)}"></label><label class="f">Phone<input type="tel" name="phone" value="${esc(t.phone)}"></label><label class="f">Sign-in email<input type="email" name="email" value="${esc(t.email)}"></label><label class="f">Color<select name="color">${opts(COLORS.map((c,i)=>[c,['Red','Graphite','Steel','Black','Silver','Slate','Crimson','Charcoal'][i]]),t.color)}</select></label><label class="f">Status<select name="active">${opts([['1','Active'],['0','Inactive']],t.active===false?'0':'1')}</select></label></div>`,
  `<button class="btn" data-act="close">Cancel</button><button class="btn pri" data-act="teamSave" data-id="${esc(e.dataset.id||'')}">Save</button>`)};
 A.teamSave=e=>{const f=fd($('#sheet'));if(!f.name)return toast('Add a name',1);const t={...(S.team.get(e.dataset.id)||{id:uid(),order:team().length}),...f,rate:+f.rate||0,active:f.active!=='0'};put('team',t);if(!me){me=t.id;lsSet('wb-me',me)}closeSheet()};
 A.punchEdit=e=>{const p=e.dataset.id?S.punches.get(e.dataset.id):{tech:meT()?.id,in:new Date(new Date().setHours(7,0,0,0)).toISOString(),out:new Date(new Date().setHours(15,30,0,0)).toISOString()};const jobs=jobsSorted().filter(j=>j.status!=='Canceled').slice(0,80).map(j=>[j.id,'#'+j.num+' · '+cust(j.customerId).name]);
@@ -881,7 +889,7 @@ gq.addEventListener('input',()=>{const q=gq.value.trim().toLowerCase();if(q.leng
  +(C.length?'<div class="h">Customers</div>'+C.map(c=>`<a href="#customer-${esc(c.id)}"><span class="av" style="width:30px;height:30px;font-size:11px">${esc(ini(c.name))}</span><span style="flex:1">${esc(c.name)}<small>${esc(c.address||c.phone||'')}</small></span></a>`).join(''):'')
  +`<a href="#book" data-act="bqSet" data-q="${esc(gq.value.trim())}"><span style="flex:1">Search the price book for “${esc(gq.value.trim())}”</span>${IC.fwd.replace('<svg','<svg width="18"')}</a>`;gsr.hidden=false});
 gsr.addEventListener('click',()=>{setTimeout(()=>{gsr.hidden=true;gq.value=''},0)});document.addEventListener('click',e=>{if(!e.target.closest('#gs'))gsr.hidden=true});
-function mount(){const c=$('#sigpad');if(!c)return;const r=c.getBoundingClientRect();const dpr=devicePixelRatio||1;c.width=r.width*dpr;c.height=r.height*dpr;const x=c.getContext('2d');x.scale(dpr,dpr);x.lineWidth=2.4;x.lineCap='round';x.lineJoin='round';x.strokeStyle='#0d233d';sigInk=false;let down=false;
+function mount(){const c=$('#sigpad');if(!c)return;const r=c.getBoundingClientRect();const dpr=devicePixelRatio||1;c.width=r.width*dpr;c.height=r.height*dpr;const x=c.getContext('2d');x.scale(dpr,dpr);x.lineWidth=2.4;x.lineCap='round';x.lineJoin='round';x.strokeStyle='#111';sigInk=false;let down=false;
  c.onpointerdown=e=>{down=true;c.setPointerCapture(e.pointerId);x.beginPath();x.moveTo(e.offsetX,e.offsetY)};c.onpointermove=e=>{if(!down)return;x.lineTo(e.offsetX,e.offsetY);x.stroke();sigInk=true};c.onpointerup=c.onpointercancel=()=>{down=false}}
 
 /* ================= boot: Supabase + offline outbox ================= */

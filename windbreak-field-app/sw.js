@@ -1,5 +1,5 @@
 // Keeps the app opening with no signal. Data sync is handled by the app itself.
-const V='wb-field-v4';
+const V='wb-field-v5';
 const SHELL=['./','index.html','config.js','art.js','pricebook.json','sample.json','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png',
  'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(SHELL.map(u=>c.add(u).catch(()=>{})))));self.skipWaiting()});
