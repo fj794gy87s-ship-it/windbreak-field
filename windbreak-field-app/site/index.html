@@ -1,0 +1,1945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0a0a0a">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+    <link rel="icon" href="../icons/icon-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Windbreak">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+
+    <title>Windbreak Mechanical | Amarillo Heating, Cooling &amp; Mini Splits</title>
+    <!-- Built-in CSS: No external frameworks -->
+    <style>
+        /* ==========================================================================
+           1. DESIGN TOKENS & RESET
+           ========================================================================== */
+        :root {
+            --navy-950: #000000;
+            --navy-900: #0a0a0a;
+            --navy-800: #1c1c1c;
+            --navy-700: #2e2e2e;
+            --copper-600: #b3121f;
+            --copper-500: #e11d2e;
+            --copper-100: #fdecee;
+            --sky-500: #0a0a0a;
+            --sky-100: #f2f2f2;
+            --slate-900: #0a0a0a;
+            --slate-700: #2e2e2e;
+            --slate-600: #555555;
+            --slate-400: #9a9a9a;
+            --slate-200: #e6e6e6;
+            --slate-100: #f2f2f2;
+            --slate-50: #f7f7f7;
+            --white: #ffffff;
+            --green-600: #0a0a0a;
+            --green-50: #f2f2f2;
+            --radius-sm: 6px;
+            --radius-md: 12px;
+            --radius-lg: 18px;
+            --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.07);
+            --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.12);
+            --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.18);
+            --transition: 0.22s cubic-bezier(0.2, 0.6, 0.3, 1);
+            --max-w: 1200px;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--slate-700);
+            background-color: var(--white);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img, svg {
+            display: block;
+            max-width: 100%;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
+        }
+
+        /* ==========================================================================
+           2. LAYOUT UTILITIES & TYPOGRAPHY
+           ========================================================================== */
+        .container {
+            width: 92%;
+            max-width: var(--max-w);
+            margin: 0 auto;
+        }
+
+        section {
+            padding: 5.5rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 3.5rem;
+        }
+
+        .section-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--copper-500);
+            background-color: var(--copper-100);
+            padding: 0.32rem 0.85rem;
+            border-radius: 999px;
+            margin-bottom: 0.85rem;
+        }
+
+        .section-eyebrow.on-dark {
+            background-color: rgba(225, 29, 46, 0.2);
+            color: #f8b9c1;
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.9rem, 3.6vw, 2.6rem);
+            color: var(--navy-900);
+            line-height: 1.18;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.85rem;
+        }
+
+        .section-header p {
+            font-size: 1.08rem;
+            color: var(--slate-600);
+        }
+
+        /* ==========================================================================
+           3. BUTTONS
+           ========================================================================== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.9rem 1.7rem;
+            font-size: 0.98rem;
+            font-weight: 700;
+            border-radius: var(--radius-sm);
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: transform var(--transition), background-color var(--transition), box-shadow var(--transition), border-color var(--transition);
+            min-height: 48px;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background-color: var(--copper-500);
+            color: var(--white);
+            box-shadow: 0 4px 14px rgba(225, 29, 46, 0.28);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--copper-600);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(179, 18, 31, 0.32);
+        }
+
+        .btn-secondary {
+            background-color: var(--navy-900);
+            color: var(--white);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--navy-800);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-light {
+            background-color: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.45);
+            color: var(--white);
+        }
+
+        .btn-outline-light:hover {
+            background-color: rgba(255, 255, 255, 0.16);
+            border-color: var(--white);
+        }
+
+        .btn-outline-dark {
+            background-color: transparent;
+            border-color: var(--navy-900);
+            color: var(--navy-900);
+        }
+
+        .btn-outline-dark:hover {
+            background-color: var(--navy-900);
+            color: var(--white);
+        }
+
+        /* ==========================================================================
+           4. TOP UTILITY BAR & STICKY HEADER
+           ========================================================================== */
+        .topbar {
+            background-color: var(--navy-950);
+            color: var(--slate-200);
+            font-size: 0.84rem;
+            padding: 0.48rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .topbar-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .topbar-left, .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+        }
+
+        .live-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #e11d2e;
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25);
+            margin-right: 0.35rem;
+        }
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--slate-200);
+            box-shadow: var(--shadow-xs);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.85rem 0;
+            gap: 1.25rem;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            flex-shrink: 0;
+        }
+
+        .brand-mark {
+            width: 40px;
+            height: 40px;
+            flex-shrink: 0;
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .brand-name {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--navy-900);
+            letter-spacing: -0.02em;
+        }
+
+        .brand-sub {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--copper-500);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.65rem;
+        }
+
+        .nav-links a {
+            white-space: nowrap;
+            font-size: 0.94rem;
+            font-weight: 600;
+            color: var(--slate-700);
+            transition: color var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--copper-500);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+        }
+
+        .phone-pill {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            line-height: 1.15;
+        }
+
+        .phone-pill span {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--slate-600);
+        }
+
+        .phone-pill a {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--navy-900);
+            white-space: nowrap;
+        }
+
+        .phone-pill a:hover {
+            color: var(--copper-500);
+        }
+
+        .mobile-toggle {
+            display: none;
+            width: 44px;
+            height: 44px;
+            align-items: center;
+            justify-content: center;
+            background: var(--slate-50);
+            border: 1px solid var(--slate-200);
+            border-radius: var(--radius-sm);
+            color: var(--navy-900);
+            font-size: 1.35rem;
+            cursor: pointer;
+        }
+
+        /* ==========================================================================
+           5. HERO SECTION
+           ========================================================================== */
+        .hero {
+            position: relative;
+            background:
+                radial-gradient(circle at 85% 20%, rgba(0, 0, 0, 0.25) 0%, transparent 45%),
+                radial-gradient(circle at 12% 85%, rgba(225, 29, 46, 0.2) 0%, transparent 45%),
+                linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 55%, var(--navy-800) 100%);
+            color: var(--white);
+            padding: 5.25rem 0 4.75rem;
+            overflow: hidden;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.18fr 0.82fr;
+            gap: 3.5rem;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #fbd3d8;
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 0.38rem 0.95rem;
+            border-radius: 999px;
+            margin-bottom: 1.35rem;
+            letter-spacing: 0.03em;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 4.8vw, 3.5rem);
+            line-height: 1.1;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            margin-bottom: 1.25rem;
+        }
+
+        .hero h1 .accent-text {
+            color: #ffffff;
+            text-decoration: underline;
+            text-decoration-color: #e11d2e;
+            text-decoration-thickness: 0.09em;
+            text-underline-offset: 0.14em;
+        }
+
+        .hero-lead {
+            font-size: 1.14rem;
+            color: var(--slate-200);
+            max-width: 580px;
+            margin-bottom: 2rem;
+            line-height: 1.65;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2.25rem;
+        }
+
+        .hero-guarantees {
+            display: grid;
+            grid-template-columns: repeat(3, auto);
+            gap: 1.25rem 1.75rem;
+            width: fit-content;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.16);
+        }
+
+        .guarantee-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--slate-100);
+        }
+
+        .guarantee-item svg {
+            width: 18px;
+            height: 18px;
+            color: #ff5c6c;
+            flex-shrink: 0;
+        }
+
+        /* Hero Right Pricing Snapshot Card */
+        .hero-card {
+            background-color: var(--white);
+            color: var(--slate-900);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow-lg);
+            border-top: 5px solid var(--copper-500);
+        }
+
+        .hero-card-header {
+            margin-bottom: 1.25rem;
+        }
+
+        .hero-card-header span {
+            font-size: 0.74rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--copper-500);
+        }
+
+        .hero-card-header h3 {
+            font-size: 1.45rem;
+            color: var(--navy-900);
+            margin-top: 0.2rem;
+        }
+
+        .snapshot-list li {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.85rem 0;
+            border-bottom: 1px solid var(--slate-100);
+            gap: 0.75rem;
+        }
+
+        .snapshot-list li:last-child {
+            border-bottom: none;
+        }
+
+        .snapshot-label {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .snapshot-label strong {
+            font-size: 0.96rem;
+            color: var(--navy-900);
+        }
+
+        .snapshot-label small {
+            font-size: 0.8rem;
+            color: var(--slate-600);
+        }
+
+        .snapshot-price {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--navy-900);
+            white-space: nowrap;
+        }
+
+        .hero-card-footer {
+            margin-top: 1.35rem;
+            padding-top: 1rem;
+            border-top: 1px dashed var(--slate-200);
+            font-size: 0.82rem;
+            color: var(--slate-600);
+            text-align: center;
+        }
+
+        /* ==========================================================================
+           6. TRUST / CREDENTIALS STRIP
+           ========================================================================== */
+        .trust-strip {
+            background-color: var(--slate-50);
+            border-bottom: 1px solid var(--slate-200);
+            padding: 1.75rem 0;
+        }
+
+        .trust-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .trust-box {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+        }
+
+        .trust-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-sm);
+            background-color: var(--white);
+            border: 1px solid var(--slate-200);
+            color: var(--navy-800);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: var(--shadow-xs);
+        }
+
+        .trust-icon svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .trust-box strong {
+            display: block;
+            font-size: 0.96rem;
+            color: var(--navy-900);
+            line-height: 1.2;
+        }
+
+        .trust-box span {
+            font-size: 0.82rem;
+            color: var(--slate-600);
+        }
+
+        /* ==========================================================================
+           7. UPFRONT PRICING SECTION
+           ========================================================================== */
+        .pricing-section {
+            background-color: var(--white);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            align-items: stretch;
+        }
+
+        .pricing-card {
+            background-color: var(--white);
+            border: 1.5px solid var(--slate-200);
+            border-radius: var(--radius-lg);
+            padding: 2.25rem 2rem;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--navy-700);
+        }
+
+        .pricing-card.featured {
+            border-color: var(--copper-500);
+            box-shadow: var(--shadow-md);
+            background: linear-gradient(180deg, #fafafa 0%, #ffffff 30%);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--copper-500);
+            color: var(--white);
+            font-size: 0.74rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 0.3rem 1rem;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .pricing-tier {
+            font-size: 0.82rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--sky-500);
+            margin-bottom: 0.35rem;
+        }
+
+        .pricing-card h3 {
+            font-size: 1.45rem;
+            color: var(--navy-900);
+            margin-bottom: 0.75rem;
+        }
+
+        .price-wrap {
+            display: flex;
+            align-items: baseline;
+            gap: 0.35rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .price-value {
+            font-size: 2.85rem;
+            font-weight: 800;
+            color: var(--navy-900);
+            line-height: 1;
+            letter-spacing: -0.03em;
+        }
+
+        .price-unit {
+            font-size: 0.92rem;
+            color: var(--slate-600);
+            font-weight: 600;
+        }
+
+        .price-sub {
+            font-size: 0.88rem;
+            color: var(--slate-600);
+            padding-bottom: 1.35rem;
+            margin-bottom: 1.35rem;
+            border-bottom: 1px solid var(--slate-200);
+        }
+
+        .pricing-list {
+            margin-bottom: 2rem;
+            flex-grow: 1;
+        }
+
+        .pricing-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.65rem;
+            font-size: 0.95rem;
+            color: var(--slate-700);
+            margin-bottom: 0.75rem;
+        }
+
+        .pricing-list li svg {
+            width: 18px;
+            height: 18px;
+            color: var(--green-600);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .pricing-footnote {
+            margin-top: 2.5rem;
+            background-color: var(--sky-100);
+            border: 1px solid #e0e0e0;
+            border-radius: var(--radius-md);
+            padding: 1.15rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+            font-size: 0.94rem;
+            color: var(--navy-900);
+        }
+
+        /* ==========================================================================
+           8. SERVICES SECTION
+           ========================================================================== */
+        .services-section {
+            background-color: var(--slate-50);
+            border-top: 1px solid var(--slate-200);
+            border-bottom: 1px solid var(--slate-200);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.75rem;
+        }
+
+        .service-card {
+            background-color: var(--white);
+            border: 1px solid var(--slate-200);
+            border-radius: var(--radius-md);
+            padding: 2rem 1.75rem;
+            display: flex;
+            flex-direction: column;
+            transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-sm);
+            border-color: var(--navy-700);
+        }
+
+        .service-icon-wrap {
+            width: 52px;
+            height: 52px;
+            border-radius: var(--radius-md);
+            background-color: var(--navy-900);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.25rem;
+        }
+
+        .service-icon-wrap.warm {
+            background-color: var(--copper-500);
+        }
+
+        .service-icon-wrap.cool {
+            background-color: var(--sky-500);
+        }
+
+        .service-icon-wrap svg {
+            width: 26px;
+            height: 26px;
+        }
+
+        .service-card h3 {
+            font-size: 1.22rem;
+            color: var(--navy-900);
+            margin-bottom: 0.6rem;
+        }
+
+        .service-card p {
+            font-size: 0.95rem;
+            color: var(--slate-600);
+            margin-bottom: 1.25rem;
+            flex-grow: 1;
+        }
+
+        .service-link {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--navy-900);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .service-link:hover {
+            text-decoration: underline;
+        }
+
+        /* ==========================================================================
+           9. SERVICE AREA SECTION
+           ========================================================================== */
+        .area-section {
+            background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 100%);
+            color: var(--white);
+        }
+
+        .area-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 3.5rem;
+            align-items: center;
+        }
+
+        .area-content h2 {
+            font-size: clamp(1.9rem, 3.5vw, 2.5rem);
+            line-height: 1.18;
+            margin-bottom: 1rem;
+        }
+
+        .area-content p {
+            color: var(--slate-200);
+            font-size: 1.05rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .city-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .city-pill {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            background-color: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            padding: 0.65rem 1rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .city-pill svg {
+            width: 16px;
+            height: 16px;
+            color: #ff5c6c;
+            flex-shrink: 0;
+        }
+
+        .coverage-card {
+            background-color: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: var(--radius-lg);
+            padding: 2.25rem;
+            text-align: center;
+        }
+
+        .coverage-graphic {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 1.25rem;
+        }
+
+        .coverage-card h3 {
+            font-size: 1.35rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .coverage-card p {
+            color: var(--slate-200);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* ==========================================================================
+           10. REVIEWS SECTION (EXPLICIT PLACEHOLDERS)
+           ========================================================================== */
+        .reviews-section {
+            background-color: var(--slate-50);
+            border-bottom: 1px solid var(--slate-200);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.75rem;
+        }
+
+        .review-card-placeholder {
+            background-color: var(--white);
+            border: 2px dashed var(--slate-400);
+            border-radius: var(--radius-md);
+            padding: 1.85rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .review-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .review-stars {
+            color: #d4d4d4;
+            font-size: 1.15rem;
+            letter-spacing: 0.12em;
+        }
+
+        .review-badge {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            background-color: var(--slate-100);
+            color: var(--slate-600);
+            padding: 0.2rem 0.55rem;
+            border-radius: 4px;
+        }
+
+        .review-quote {
+            color: var(--slate-600);
+            font-style: italic;
+            font-size: 0.96rem;
+            flex-grow: 1;
+        }
+
+        .review-meta {
+            padding-top: 0.9rem;
+            border-top: 1px solid var(--slate-200);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .avatar-placeholder {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--slate-100);
+            border: 1px dashed var(--slate-400);
+            color: var(--slate-600);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+
+        .review-meta strong {
+            display: block;
+            font-size: 0.92rem;
+            color: var(--navy-900);
+        }
+
+        .review-meta span {
+            font-size: 0.8rem;
+            color: var(--slate-600);
+        }
+
+        /* ==========================================================================
+           11. CONTACT & DISPATCH SECTION
+           ========================================================================== */
+        .contact-section {
+            background-color: var(--white);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 0.92fr 1.08fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .contact-panel {
+            background-color: var(--navy-900);
+            color: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .contact-panel h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.65rem;
+        }
+
+        .contact-panel > p {
+            color: var(--slate-200);
+            font-size: 0.96rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-method {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.4rem;
+        }
+
+        .contact-method-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: var(--radius-sm);
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #ff5c6c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-method-icon svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .contact-method span {
+            display: block;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--slate-400);
+            font-weight: 700;
+        }
+
+        .contact-method strong,
+        .contact-method a {
+            font-size: 1.05rem;
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .contact-method a:hover {
+            color: #ff5c6c;
+        }
+
+        .contact-form-card {
+            background-color: var(--slate-50);
+            border: 1px solid var(--slate-200);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+        }
+
+        .form-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.15rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--navy-900);
+            margin-bottom: 0.4rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.82rem 0.95rem;
+            border: 1px solid #d4d4d4;
+            border-radius: var(--radius-sm);
+            background-color: var(--white);
+            font-size: 0.98rem;
+            color: var(--slate-900);
+            transition: border-color var(--transition), box-shadow var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--navy-800);
+            box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.14);
+        }
+
+        .form-feedback {
+            display: none;
+            margin-top: 1.15rem;
+            padding: 1rem 1.15rem;
+            background-color: var(--green-50);
+            border: 1px solid #e0e0e0;
+            color: var(--green-600);
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 0.94rem;
+        }
+
+        /* ==========================================================================
+           12. FOOTER
+           ========================================================================== */
+        .site-footer {
+            background-color: var(--navy-950);
+            color: var(--slate-300, #d4d4d4);
+            padding: 4.25rem 0 1.75rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr 1fr;
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-col h4 {
+            color: var(--white);
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            letter-spacing: 0.01em;
+        }
+
+        .footer-col p {
+            font-size: 0.92rem;
+            line-height: 1.65;
+            max-width: 300px;
+            color: var(--slate-400);
+        }
+
+        .footer-col li {
+            margin-bottom: 0.55rem;
+            font-size: 0.92rem;
+        }
+
+        .footer-col a {
+            color: #d4d4d4;
+            transition: color var(--transition);
+        }
+
+        .footer-col a:hover {
+            color: #ff5c6c;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            font-size: 0.84rem;
+            color: var(--slate-400);
+        }
+
+
+        /* Price list tables (added by Claude) */
+        .price-tables { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem; }
+        .price-table-card { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 1.75rem; min-width: 0; }
+        .price-table-card h3 { font-size: 1.15rem; color: var(--navy-900); margin-bottom: 0.75rem; }
+        .price-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+        .price-table td { padding: 0.6rem 0; border-bottom: 1px solid var(--slate-100); vertical-align: top; }
+        .price-table td:last-child { text-align: right; font-weight: 800; color: var(--navy-900); white-space: nowrap; padding-left: 0.75rem; }
+        .table-note { font-size: 0.85rem; color: var(--slate-600); margin-top: 0.9rem; }
+        .table-note a { color: var(--copper-600); font-weight: 700; }
+        @media (max-width: 1024px) { .price-tables { grid-template-columns: 1fr; } }
+
+
+        /* Small phones (added by Claude) */
+        .contact-method a, .contact-method strong { overflow-wrap: anywhere; }
+        .contact-grid > *, .hero-grid > *, .area-grid > * { min-width: 0; }
+        @media (max-width: 480px) {
+            .header-actions .btn-primary { display: none; }
+            .brand-name { font-size: 1.02rem; }
+            .brand-sub { font-size: 0.64rem; }
+            .brand-mark { width: 34px; height: 34px; }
+        }
+
+
+        /* Header fit on tablets (added by Claude) */
+        @media (max-width: 1180px) { .phone-pill { display: none; } }
+        @media (max-width: 980px) {
+            .nav-links { display: none; }
+            .mobile-toggle { display: inline-flex; }
+            .site-header .header-inner { position: relative; }
+            .nav-links.active {
+                display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0;
+                background-color: var(--white); padding: 1.25rem 5%; border-bottom: 1px solid var(--slate-200);
+                box-shadow: var(--shadow-md); align-items: flex-start; gap: 0.9rem;
+            }
+        }
+
+        /* ==========================================================================
+           13. RESPONSIVE BREAKPOINTS
+           ========================================================================== */
+        @media (max-width: 1024px) {
+            .hero-grid,
+            .area-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .trust-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .pricing-grid,
+            .services-grid,
+            .reviews-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 3.75rem 0;
+            }
+
+            .topbar-right {
+                display: none;
+            }
+
+            .nav-links,
+            .phone-pill {
+                display: none;
+            }
+
+            .mobile-toggle {
+                display: inline-flex;
+            }
+
+            .nav-links.active {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background-color: var(--white);
+                padding: 1.25rem 5%;
+                border-bottom: 1px solid var(--slate-200);
+                box-shadow: var(--shadow-md);
+                align-items: flex-start;
+                gap: 0.9rem;
+            }
+
+            .hero-guarantees {
+                grid-template-columns: 1fr;
+                gap: 0.65rem;
+            }
+
+            .trust-grid,
+            .pricing-grid,
+            .services-grid,
+            .reviews-grid,
+            .city-grid,
+            .form-grid-2,
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-panel,
+            .contact-form-card {
+                padding: 1.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Utility Announcement Bar -->
+    <div class="topbar">
+        <div class="container topbar-inner">
+            <div class="topbar-left">
+                <span><span class="live-dot"></span>Same-Day HVAC Service Available in Amarillo &amp; Canyon</span>
+            </div>
+            <div class="topbar-right">
+                <span>Mon–Sat 7am–7pm • 24/7 Emergency Dispatch</span>
+                <span>TX License: <strong>TACLA # placeholder</strong></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky Header -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="#top" class="brand" aria-label="Windbreak Mechanical Home">
+                <svg class="brand-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect width="40" height="40" rx="10" fill="#0a0a0a"/>
+                    <path d="M20 7L32 17H28V31H12V17H8L20 7Z" fill="#e11d2e"/>
+                    <path d="M20 15.5C22.4853 15.5 24.5 17.5147 24.5 20C24.5 22.4853 22.4853 24.5 20 24.5C17.5147 24.5 15.5 22.4853 15.5 20C15.5 17.5147 17.5147 15.5 20 15.5Z" fill="#ffffff"/>
+                    <path d="M20 17.5V22.5M17.5 20H22.5" stroke="#0a0a0a" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+                <span class="brand-text">
+                    <span class="brand-name">Windbreak Mechanical</span>
+                    <span class="brand-sub">Heating, Air &amp; Mini Splits</span>
+                </span>
+            </a>
+
+            <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+                <a href="#pricing">Upfront Pricing</a>
+                <a href="#prices">Price List</a>
+                <a href="#minisplits">Mini Splits</a>
+                <a href="#services">Services</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+            <div class="header-actions">
+                <div class="phone-pill">
+                    <span>Call or Text 24/7</span>
+                    <a href="tel:8065550199">(806) 555-0199</a>
+                </div>
+                <a href="#contact" class="btn btn-primary" style="padding: 0.65rem 1.2rem; min-height: 44px;">Book Service</a>
+                <button class="mobile-toggle" id="mobileToggle" aria-label="Open Navigation Menu" aria-expanded="false">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <main id="top">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container hero-grid">
+                <div>
+                    <span class="hero-badge">★ Locally Owned &amp; Operated in Amarillo, TX</span>
+                    <h1>Heating &amp; Cooling <span class="accent-text">Built for Panhandle Weather</span></h1>
+                    <p class="hero-lead">
+                        From sudden winter freezes to 102°F July heatwaves, we keep Amarillo homes comfortable year-round with honest flat-rate pricing, a real room-by-room load calc on every install, and no surprise overtime fees.
+                    </p>
+                    <div class="hero-cta-group">
+                        <a href="#contact" class="btn btn-primary">Schedule Service Today</a>
+                        <a href="#pricing" class="btn btn-outline-light">See Upfront Pricing</a>
+                    </div>
+                    <div class="hero-guarantees">
+                        <div class="guarantee-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                            <span>Flat-Rate Written Quotes</span>
+                        </div>
+                        <div class="guarantee-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                            <span>Same-Day Dispatch</span>
+                        </div>
+                        <div class="guarantee-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                            <span>1-Year Labor Warranty on Repairs</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side Flat-Rate Snapshot Card -->
+                <aside class="hero-card" aria-label="Upfront Flat-Rate Snapshot">
+                    <div class="hero-card-header">
+                        <span>No Hidden Trip Fees in Amarillo</span>
+                        <h3>Today’s Flat-Rate Menu</h3>
+                    </div>
+                    <ul class="snapshot-list">
+                        <li>
+                            <div class="snapshot-label">
+                                <strong>Diagnostic &amp; Safety Check</strong>
+                                <small>Waived with any approved repair</small>
+                            </div>
+                            <span class="snapshot-price">$79</span>
+                        </li>
+                        <li>
+                            <div class="snapshot-label">
+                                <strong>Seasonal AC or Furnace Tune-Up</strong>
+                                <small>21-point inspection &amp; coil rinse</small>
+                            </div>
+                            <span class="snapshot-price">$99</span>
+                        </li>
+                        <li>
+                            <div class="snapshot-label">
+                                <strong>After-Hours Diagnostic</strong>
+                                <small>Nights, weekends &amp; holidays, credited to repair</small>
+                            </div>
+                            <span class="snapshot-price">$159</span>
+                        </li>
+                        <li>
+                            <div class="snapshot-label">
+                                <strong>New System Replacement Quote</strong>
+                                <small>Includes a room-by-room load calc</small>
+                            </div>
+                            <span class="snapshot-price" style="color: var(--green-600);">FREE</span>
+                        </li>
+                    </ul>
+                    <div class="hero-card-footer">
+                        You approve the exact price <strong>before</strong> we begin any work.
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- Trust & Credentials Strip -->
+        <div class="trust-strip">
+            <div class="container trust-grid">
+                <div class="trust-box">
+                    <div class="trust-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <div>
+                        <strong>Licensed &amp; Insured</strong>
+                        <span>TX TACLA # (placeholder)</span>
+                    </div>
+                </div>
+                <div class="trust-box">
+                    <div class="trust-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                    </div>
+                    <div>
+                        <strong>24/7 Emergency Ready</strong>
+                        <span>Stocked local service trucks</span>
+                    </div>
+                </div>
+                <div class="trust-box">
+                    <div class="trust-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    </div>
+                    <div>
+                        <strong>Upfront Pricing</strong>
+                        <span>No hourly billing surprises</span>
+                    </div>
+                </div>
+                <div class="trust-box">
+                    <div class="trust-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>
+                    </div>
+                    <div>
+                        <strong>All Major Brands</strong>
+                        <span>Trane, Lennox, Carrier &amp; more</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Upfront Pricing Section -->
+        <section id="pricing" class="pricing-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-eyebrow">Straightforward Pricing</span>
+                    <h2>Know the Price Before We Turn a Wrench</h2>
+                    <p>No hourly guesswork or fine-print fees. Choose the visit that fits your home and get a written total upfront.</p>
+                </div>
+
+                <div class="pricing-grid">
+                    <!-- Tier 1 -->
+                    <article class="pricing-card">
+                        <span class="pricing-tier">Repair Visit</span>
+                        <h3>Diagnostic &amp; Safety Check</h3>
+                        <div class="price-wrap">
+                            <span class="price-value">$79</span>
+                            <span class="price-unit">/ visit</span>
+                        </div>
+                        <p class="price-sub">Waived when you proceed with our repair quote.</p>
+                        <ul class="pricing-list">
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                                <span>Complete system &amp; thermostat troubleshooting</span>
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                                <span>Airflow, electrical &amp; refrigerant check</span>
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                                <span>Upfront flat-rate repair options</span>
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                                <span>Zero obligation to approve repairs</span>
+                            </li>
+                        </ul>
+                        <a href="#contact" class="btn btn-outline-dark" style="width: 100%;">Book Diagnostic</a>
+                    </article>
+
+                    <!-- Tier 2 (Featured) -->
+                    <article class="pricing-card featured">
+                        <span class="popular-badge">Most Popular</span>
+                        <span class="pricing-tier">Maintenance</span>
+                        <h3>Seasonal Tune-Up</h3>
+                        <div class="price-wrap">
+                            <span class="price-value">$99</span>
+                            <span class="price-unit">/ system</span>
+                        </div>
+                        <p class="price-sub">Ideal before Panhandle summer heat or winter freezes.</p>
+                        <ul class="pricing-list">
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                                <span>21-point heating or cooling inspection</span>
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                                <span>Outdoor condenser coil rinse (removes dust)</span>
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                                <span>Condensate drain line flush &amp; filter check</span>
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                                <span>Capacitor, contactor &amp; safety switch test</span>
+                            </li>
+                        </ul>
+                        <a href="#contact" class="btn btn-primary" style="width: 100%;">Schedule Tune-Up</a>
+                    </article>
+
+                    <!-- Tier 3 -->
+                    <article class="pricing-card">
+                        <span class="pricing-tier">Best Value</span>
+                        <h3>Comfort Club</h3>
+                        <div class="price-wrap">
+                            <span class="price-value">$179</span>
+                            <span class="price-unit">/ year</span>
+                        </div>
+                        <p class="price-sub">Two seasonal visits included + priority member perks.</p>
+                        <ul class="pricing-list">
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                                <span>Spring AC tune-up + Fall furnace tune-up</span>
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                                <span>Front-of-line scheduling during heatwaves</span>
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                                <span>15% off all repairs</span>
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                                <span>No diagnostic fee on repair visits</span>
+                            </li>
+                        </ul>
+                        <a href="#contact" class="btn btn-secondary" style="width: 100%;">Join Comfort Plan</a>
+                    </article>
+                </div>
+
+                <div class="pricing-footnote">
+                    <span><strong>Need a full AC or furnace replacement?</strong> We offer free in-home load calculations and flexible monthly financing options.</span>
+                    <a href="#contact" class="btn btn-secondary" style="padding: 0.65rem 1.25rem; min-height: 42px;">Get a Free Quote</a>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Price list (from pricebook/pricebook.csv) -->
+        <section id="prices" class="services-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-eyebrow">Upfront Price List</span>
+                    <h2>Common Jobs, Priced Before We Start</h2>
+                    <p>Flat prices for parts and labor. Add the $79 diagnostic, which is credited back when you approve the repair. Comfort Club members save 15%.</p>
+                </div>
+                <div class="price-tables">
+                    <div class="price-table-card">
+                        <h3>Common repairs</h3>
+                        <table class="price-table"><tbody>
+                        <tr><td>Run capacitor</td><td>from $169</td></tr>
+                        <tr><td>Contactor</td><td>from $139</td></tr>
+                        <tr><td>Clogged condensate drain</td><td>$129</td></tr>
+                        <tr><td>Flame sensor clean</td><td>$69</td></tr>
+                        <tr><td>Furnace igniter</td><td>$209</td></tr>
+                        <tr><td>Condenser fan motor</td><td>from $479</td></tr>
+                        <tr><td>Blower motor (standard)</td><td>from $549</td></tr>
+                        <tr><td>Electronic leak search</td><td>$399</td></tr>
+                        </tbody></table>
+                        <p class="table-note"><strong>Universal or factory part, your choice:</strong> for example, a 45/5 dual run capacitor is $189 with a universal part we carry on the truck ($169 for Comfort Club members, $219 with our 3-year parts &amp; labor), or $249 with the factory OEM part ($209 if your manufacturer warranty covers the part). $0 if a parts &amp; labor warranty covers it.</p>
+                        <p class="table-note">Refrigerant is extra and priced per pound ($89/lb R-410A), so you see exactly what went in.</p>
+                    </div>
+                    <div class="price-table-card" id="minisplits">
+                        <h3>Mini splits, installed</h3>
+                        <table class="price-table"><tbody>
+                        <tr><td>1 room, 9,000 BTU</td><td>$3,439</td></tr>
+                        <tr><td>1 room, 12,000 BTU</td><td>$3,769</td></tr>
+                        <tr><td>1 room, 18,000 BTU</td><td>$4,579</td></tr>
+                        <tr><td>2 rooms</td><td>$7,869</td></tr>
+                        <tr><td>3 rooms</td><td>$10,879</td></tr>
+                        <tr><td>4 rooms</td><td>$14,059</td></tr>
+                        </tbody></table>
+                        <p class="table-note">Inverter heat pumps that heat and cool. Includes a wall head per room, up to 25 ft of line set per head, electrical disconnect and startup.</p>
+                    </div>
+                    <div class="price-table-card">
+                        <h3>Full system replacement (3-ton)</h3>
+                        <table class="price-table"><tbody>
+                        <tr><td><strong>Good</strong> · 14.3 SEER2 AC + 80% gas furnace</td><td>$8,409</td></tr>
+                        <tr><td><strong>Better</strong> · 2-stage AC + 96% 2-stage furnace</td><td>$11,189</td></tr>
+                        <tr><td><strong>Best</strong> · Variable-speed heat pump + 97% furnace (dual fuel)</td><td>$15,659</td></tr>
+                        </tbody></table>
+                        <p class="table-note">Add or subtract $450 per ton. Every quote starts with a room-by-room load calc, so you never pay for a system that's too big. <a href="../loadcalc/">See our load calc tool →</a></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="services-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-eyebrow">Full-Service HVAC</span>
+                    <h2>Heating, Cooling &amp; Air Quality Solutions</h2>
+                    <p>Every technician carries a fully stocked truck so most common Amarillo HVAC repairs are completed in a single visit.</p>
+                </div>
+
+                <div class="services-grid">
+                    <article class="service-card">
+                        <div class="service-icon-wrap cool" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/></svg>
+                        </div>
+                        <h3>AC Repair &amp; Diagnostics</h3>
+                        <p>Fast fixes for warm air, frozen evaporator coils, failed capacitors, refrigerant leaks, and noisy outdoor units.</p>
+                        <a href="#contact" class="service-link">Request AC Repair →</a>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-icon-wrap warm" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+                        </div>
+                        <h3>Furnace &amp; Heating Repair</h3>
+                        <p>Safe, thorough service for gas furnaces, heat pumps, and electric air handlers to handle freezing Panhandle nights.</p>
+                        <a href="#contact" class="service-link">Request Heating Repair →</a>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-icon-wrap" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                        </div>
+                        <h3>System Replacement</h3>
+                        <p>Properly sized, high-efficiency HVAC installations designed to lower utility bills and backed by strong warranties.</p>
+                        <a href="#contact" class="service-link">Get Free Estimate →</a>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-icon-wrap cool" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>
+                        </div>
+                        <h3>Ductwork &amp; Airflow</h3>
+                        <p>Duct sealing, balancing, and replacements to eliminate hot bedrooms, weak vents, and wasted energy.</p>
+                        <a href="#contact" class="service-link">Schedule Airflow Check →</a>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-icon-wrap" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                        </div>
+                        <h3>Mini Splits &amp; Ductless</h3>
+                        <p>Our specialty. Garages, additions, shops and that one hot bedroom, sized room by room and installed clean, with no ductwork needed.</p>
+                        <a href="#minisplits" class="service-link">See Mini Split Prices →</a>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-icon-wrap warm" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                        </div>
+                        <h3>24/7 Emergency Service</h3>
+                        <p>When your AC dies at 2:00 AM in August or your heat fails in January, our on-call crew is ready to dispatch.</p>
+                        <a href="tel:8065550199" class="service-link">Call (806) 555-0199 →</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Service Area Section -->
+        <section id="area" class="area-section">
+            <div class="container area-grid">
+                <div class="area-content">
+                    <span class="section-eyebrow on-dark">Local Service Area</span>
+                    <h2>Serving Amarillo &amp; the Texas Panhandle</h2>
+                    <p>Our trucks are staged right here in Amarillo, giving homeowners across Potter and Randall counties fast, dependable arrival times without long-distance dispatch charges.</p>
+                    <div class="city-grid">
+                        <div class="city-pill">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            <span>Amarillo</span>
+                        </div>
+                        <div class="city-pill">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            <span>Canyon</span>
+                        </div>
+                        <div class="city-pill">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            <span>Bushland</span>
+                        </div>
+                        <div class="city-pill">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            <span>Lake Tanglewood</span>
+                        </div>
+                        <div class="city-pill">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            <span>Timbercreek Canyon</span>
+                        </div>
+                        <div class="city-pill">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            <span>Bishop Hills</span>
+                        </div>
+                    </div>
+                    <p style="font-size: 0.92rem; color: var(--slate-400); margin-bottom: 0;">Also serving Palisades, Happy, Vega, and rural properties within 35 miles of downtown Amarillo.</p>
+                </div>
+
+                <div class="coverage-card">
+                    <svg class="coverage-graphic" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <circle cx="60" cy="60" r="54" stroke="rgba(255,255,255,0.16)" stroke-width="2" stroke-dasharray="6 6"/>
+                        <circle cx="60" cy="60" r="36" fill="rgba(225,29,46,0.15)" stroke="rgba(225,29,46,0.65)" stroke-width="2"/>
+                        <circle cx="60" cy="60" r="10" fill="#e11d2e"/>
+                        <circle cx="60" cy="60" r="4" fill="#ffffff"/>
+                    </svg>
+                    <h3>35-Mile Rapid Dispatch Zone</h3>
+                    <p>Not sure if your address is inside our no-trip-fee radius? Give our Amarillo desk a quick call to confirm availability.</p>
+                    <a href="tel:8065550199" class="btn btn-primary">Call (806) 555-0199</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reviews Section (Placeholders) -->
+        <section id="reviews" class="reviews-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-eyebrow">Verified Feedback</span>
+                    <h2>Trusted by Amarillo Homeowners</h2>
+                    <p>This section is intentionally left as placeholders for verified Google, Facebook, or Nextdoor customer reviews.</p>
+                </div>
+
+                <div class="reviews-grid">
+                    <article class="review-card-placeholder">
+                        <div class="review-top">
+                            <div class="review-stars" aria-label="Placeholder rating">★ ★ ★ ★ ★</div>
+                            <span class="review-badge">Placeholder</span>
+                        </div>
+                        <p class="review-quote">“[Customer review placeholder — insert a verified review describing a fast AC repair, clear pricing, and courteous technician.]”</p>
+                        <div class="review-meta">
+                            <div class="avatar-placeholder">JD</div>
+                            <div>
+                                <strong>[Customer Name]</strong>
+                                <span>Amarillo, TX • Google Review</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="review-card-placeholder">
+                        <div class="review-top">
+                            <div class="review-stars" aria-label="Placeholder rating">★ ★ ★ ★ ★</div>
+                            <span class="review-badge">Placeholder</span>
+                        </div>
+                        <p class="review-quote">“[Customer review placeholder — insert a verified review about a seasonal furnace tune-up or Annual Comfort Plan visit.]”</p>
+                        <div class="review-meta">
+                            <div class="avatar-placeholder">SM</div>
+                            <div>
+                                <strong>[Customer Name]</strong>
+                                <span>Canyon, TX • Facebook Review</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="review-card-placeholder">
+                        <div class="review-top">
+                            <div class="review-stars" aria-label="Placeholder rating">★ ★ ★ ★ ★</div>
+                            <span class="review-badge">Placeholder</span>
+                        </div>
+                        <p class="review-quote">“[Customer review placeholder — insert a verified review highlighting a full HVAC replacement and clean installation work.]”</p>
+                        <div class="review-meta">
+                            <div class="avatar-placeholder">RL</div>
+                            <div>
+                                <strong>[Customer Name]</strong>
+                                <span>Bushland, TX • Google Review</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-eyebrow">Book Your Visit</span>
+                    <h2>Request Service or a Free Replacement Quote</h2>
+                    <p>Send us a quick message below and our Amarillo dispatch team will confirm your appointment window promptly.</p>
+                </div>
+
+                <div class="contact-grid">
+                    <!-- Direct Info Panel -->
+                    <div class="contact-panel">
+                        <h3>Direct Dispatch</h3>
+                        <p>Have an urgent no-cool or no-heat emergency? Call us directly for the fastest response.</p>
+
+                        <div class="contact-method">
+                            <div class="contact-method-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            </div>
+                            <div>
+                                <span>24/7 Phone Dispatch</span>
+                                <a href="tel:8065550199">(806) 555-0199</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-method">
+                            <div class="contact-method-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                            </div>
+                            <div>
+                                <span>Email</span>
+                                <a href="mailto:service@windbreakmechanical.example">service@windbreakmechanical.example</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-method">
+                            <div class="contact-method-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            </div>
+                            <div>
+                                <span>Amarillo Shop</span>
+                                <strong>Shop address (placeholder), Amarillo, TX</strong>
+                            </div>
+                        </div>
+
+                        <div class="contact-method" style="margin-bottom: 0;">
+                            <div class="contact-method-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            </div>
+                            <div>
+                                <span>Business Hours</span>
+                                <strong>Mon–Sat: 7:00 AM – 7:00 PM</strong>
+                                <span style="margin-top: 0.15rem; color: #ff5c6c;">24/7 Emergency Service Available</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Request Form -->
+                    <div class="contact-form-card">
+                        <form id="contactForm">
+                            <div class="form-grid-2">
+                                <div class="form-group">
+                                    <label for="name">Full Name</label>
+                                    <input type="text" id="name" name="name" placeholder="Jane Doe" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">Phone Number</label>
+                                    <input type="tel" id="phone" name="phone" placeholder="(806) 555-0123" required>
+                                </div>
+                            </div>
+
+                            <div class="form-grid-2">
+                                <div class="form-group">
+                                    <label for="service">Service Needed</label>
+                                    <select id="service" name="service" required>
+                                        <option value="">Select a service...</option>
+                                        <option value="diagnostic">Diagnostic &amp; Safety Check ($79)</option>
+                                        <option value="tuneup">Seasonal Tune-Up ($99)</option>
+                                        <option value="plan">Comfort Club ($179/yr)</option>
+                                        <option value="ac-repair">AC Repair</option>
+                                        <option value="heating-repair">Furnace / Heating Repair</option>
+                                        <option value="minisplit">Mini Split / Ductless Quote</option>
+                                        <option value="replacement">New System Quote (FREE)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="city">City / ZIP Code</label>
+                                    <input type="text" id="city" name="city" placeholder="Amarillo, 79109" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="message">Tell Us What’s Going On</label>
+                                <textarea id="message" name="message" rows="4" placeholder="Example: AC is blowing warm air upstairs and outdoor fan won't spin..."></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1.02rem;">Request Appointment</button>
+                            <div class="form-feedback" id="formFeedback" role="status">
+                                Thanks! Your request has been received (demo form). Our Amarillo dispatch team will call shortly to confirm your arrival window.
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Windbreak Mechanical</h4>
+                    <p>Built for Panhandle weather. A fictional Amarillo HVAC company, used as a practice project. Address, license number and reviews are placeholders.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#services">AC Repair</a></li>
+                        <li><a href="#services">Furnace &amp; Heating</a></li>
+                        <li><a href="#services">System Replacement</a></li>
+                        <li><a href="#minisplits">Mini Splits &amp; Ductless</a></li>
+                        <li><a href="#services">Ductwork</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#pricing">Upfront Pricing</a></li>
+                        <li><a href="#area">Service Area</a></li>
+                        <li><a href="#reviews">Customer Reviews</a></li>
+                        <li><a href="#contact">Schedule Service</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="tel:8065550199">(806) 555-0199</a></li>
+                        <li>Amarillo, TX</li>
+                        <li>Mon–Sat 7am–7pm</li>
+                        <li>TACLA # (placeholder)</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 Windbreak Mechanical. All rights reserved.</span>
+                <span>Practice site · Design by Gemini, pricing and finishing by Claude</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Minimal Vanilla JS for Mobile Nav & Form Feedback -->
+    <script>
+        (function () {
+            const toggle = document.getElementById('mobileToggle');
+            const nav = document.getElementById('navLinks');
+
+            if (toggle && nav) {
+                toggle.addEventListener('click', function () {
+                    const open = nav.classList.toggle('active');
+                    toggle.setAttribute('aria-expanded', String(open));
+                });
+
+                nav.querySelectorAll('a').forEach(function (link) {
+                    link.addEventListener('click', function () {
+                        nav.classList.remove('active');
+                        toggle.setAttribute('aria-expanded', 'false');
+                    });
+                });
+            }
+
+            const form = document.getElementById('contactForm');
+            const feedback = document.getElementById('formFeedback');
+            if (form && feedback) {
+                form.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    feedback.style.display = 'block';
+                    form.reset();
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

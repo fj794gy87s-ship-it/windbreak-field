@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+    <link rel="icon" href="../icons/icon-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Load Calc">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+
+<title>Load Calc + Duct Design · Windbreak Mechanical</title>
+<meta name="claude:search" content="A residential HVAC load calculator and duct sizing tool. Enter rooms, windows, insulation and design temperatures to get heating and cooling loads per room, equipment tonnage, CFM, duct sizes and mini split head sizes. A simplified Manual J and Manual D style practice tool with a printable summary.">
+<style>
+  :root {
+    --bg: #f5f5f5; --card: #fff; --ink: #0a0a0a; --muted: #5c5c5c; --line: #e6e6e6;
+    --brand: #0a0a0a; --brand-soft: #f2f2f2; --heat: #e11d2e; --cool: #0a0a0a; --warn-bg: #fdecee; --warn: #b3121f;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+  header { background: var(--brand); color: #fff; padding: 18px 16px 14px; }
+  header h1 { margin: 0; font-size: 20px; letter-spacing: .2px; }
+  header p { margin: 4px 0 0; opacity: .85; font-size: 13px; }
+  .notice { background: var(--warn-bg); color: var(--warn); font-size: 13px; padding: 8px 16px; border-bottom: 1px solid #f8c4ca; }
+  main { max-width: 1100px; margin: 0 auto; padding: 12px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  main > * { min-width: 0; }
+  .win label, .grid3 label, .grid label { min-width: 0; }
+  @media (min-width: 900px) { main { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } .span2 { grid-column: span 2; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; }
+  .card h2 { font-size: 16px; margin: 0 0 10px; display: flex; justify-content: space-between; align-items: center; }
+  details.card > summary { font-weight: 600; font-size: 16px; cursor: pointer; list-style: none; }
+  details.card > summary::after { content: "＋"; float: right; color: var(--muted); }
+  details.card[open] > summary::after { content: "－"; }
+  details.card[open] > summary { margin-bottom: 10px; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  label { display: block; font-size: 12px; color: var(--muted); }
+  label .hint { color: #8c8c8c; }
+  input, select, textarea { width: 100%; font: inherit; font-size: 16px; padding: 8px 9px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); margin-top: 3px; }
+  input[type=checkbox] { width: auto; margin: 0 6px 0 0; transform: scale(1.2); }
+  .check { display: flex; align-items: center; font-size: 14px; color: var(--ink); padding-top: 18px; }
+  button { font: inherit; font-size: 14px; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 8px; padding: 8px 12px; cursor: pointer; }
+  button.primary { background: var(--brand); color: #fff; border-color: var(--brand); }
+  button.link { border: none; background: none; color: var(--heat); padding: 4px 6px; font-size: 13px; }
+  .row-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .room { border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin-bottom: 10px; background: #fafafa; }
+  .room-head { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .room-head input { font-weight: 600; }
+  .win { display: grid; grid-template-columns: 1.1fr 1fr 1fr .8fr auto; gap: 6px; align-items: end; margin-top: 6px; }
+  .sub { font-size: 13px; font-weight: 600; margin: 10px 0 2px; color: var(--muted); }
+  .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  @media (min-width: 600px) { .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .tile { background: var(--brand-soft); border-radius: 10px; padding: 10px; }
+  .tile .v { font-size: 22px; font-weight: 700; }
+  .tile .l { font-size: 12px; color: var(--muted); }
+  .tile.heat .v { color: var(--heat); } .tile.cool .v { color: var(--cool); }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { text-align: right; padding: 7px 6px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; }
+  tfoot td { font-weight: 700; }
+  .warn { background: var(--warn-bg); color: var(--warn); border-radius: 8px; padding: 8px 10px; font-size: 13px; margin-top: 8px; }
+  .muted { color: var(--muted); font-size: 12px; }
+  .kv { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; font-size: 14px; }
+  .kv div:nth-child(even) { text-align: right; font-weight: 600; }
+  footer { max-width: 1100px; margin: 0 auto; padding: 4px 16px 30px; font-size: 12px; color: var(--muted); }
+  .print-only { display: none; }
+  @media print {
+    body { background: #fff; font-size: 12px; }
+    header { background: none; color: #000; padding: 0 0 6px; border-bottom: 2px solid #000; }
+    .no-print { display: none !important; }
+    .notice { background: none; border: 1px solid #999; color: #000; margin: 6px 0; }
+    .print-only { display: block; }
+    main { display: block; padding: 0; }
+    .card { border: none; padding: 6px 0; page-break-inside: avoid; }
+    .tile { border: 1px solid #ccc; background: none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Load Calc + Duct Design</h1>
+  <p style="margin-top:2px;font-weight:600;opacity:1">Windbreak Mechanical</p>
+  <p>Room-by-room loads, equipment size and duct sizes for Panhandle homes</p>
+</header>
+<div class="notice">Practice tool: simplified Manual J / Manual D. <b>Not for permits.</b> Use ACCA-approved software for real jobs.</div>
+
+<main>
+  <!-- RESULTS first on phones so you see the answer -->
+  <section class="card span2" id="results"></section>
+
+  <section class="card no-print">
+    <h2>Job</h2>
+    <div class="grid">
+      <label>Customer / job name<input data-k="project.name"></label>
+      <label>Address<input data-k="project.address"></label>
+    </div>
+    <label style="margin-top:10px">Notes<textarea rows="2" data-k="project.notes"></textarea></label>
+  </section>
+
+  <section class="card no-print">
+    <h2>House</h2>
+    <div class="grid">
+      <label>Walls<select data-k="house.wall" data-opts="WALL_U"></select></label>
+      <label>Attic insulation<select data-k="house.ceiling" data-opts="CEILING_U"></select></label>
+      <label>Windows<select data-k="house.window" data-opts="WINDOW"></select></label>
+      <label>Floor<select data-k="house.floor" data-opts="FLOOR"></select></label>
+      <label>House tightness<select data-k="house.tightness" data-opts="TIGHTNESS"></select></label>
+      <label>Ducts located in<select data-k="house.ductLoc" data-opts="DUCT_LOC"></select></label>
+    </div>
+  </section>
+
+  <details class="card no-print">
+    <summary>Design conditions</summary>
+    <div class="grid">
+      <label>Outdoor winter °F <span class="hint">(99%)</span><input type="number" inputmode="decimal" data-k="design.outdoorWinter"></label>
+      <label>Indoor winter °F<input type="number" inputmode="decimal" data-k="design.indoorWinter"></label>
+      <label>Outdoor summer °F <span class="hint">(1%)</span><input type="number" inputmode="decimal" data-k="design.outdoorSummer"></label>
+      <label>Indoor summer °F<input type="number" inputmode="decimal" data-k="design.indoorSummer"></label>
+      <label>Moisture difference <span class="hint">(grains)</span><input type="number" inputmode="decimal" data-k="design.grainsDiff"></label>
+      <label>Altitude air factor <span class="hint">(~0.88 at 3,600 ft)</span><input type="number" step="0.01" inputmode="decimal" data-k="design.altitudeFactor"></label>
+    </div>
+    <p class="muted">Defaults are approximate Amarillo values. Check them against ACCA Manual J Table 1A for your location.</p>
+  </details>
+
+  <details class="card no-print">
+    <summary>Duct design settings</summary>
+    <div class="grid">
+      <label>Blower external static <span class="hint">(in. w.c.)</span><input type="number" step="0.01" inputmode="decimal" data-k="duct.externalStatic"></label>
+      <label>Airflow per ton <span class="hint">(CFM, cooling)</span><input type="number" inputmode="decimal" data-k="house.cfmPerTon"></label>
+      <label>Furnace temp rise <span class="hint">(°F, heating CFM)</span><input type="number" inputmode="decimal" data-k="house.tempRise"></label>
+      <label>Furnace altitude derate <span class="hint">(%, from the maker)</span><input type="number" inputmode="decimal" data-k="house.furnaceDerate"></label>
+      <label>Mini split cold output <span class="hint">(× nameplate at design cold)</span><input type="number" step="0.05" inputmode="decimal" data-k="house.miniColdFactor"></label>
+      <label>Filter drop<input type="number" step="0.01" inputmode="decimal" data-k="duct.filterDrop"></label>
+      <label>Coil drop<input type="number" step="0.01" inputmode="decimal" data-k="duct.coilDrop"></label>
+      <label>Registers + grilles drop<input type="number" step="0.01" inputmode="decimal" data-k="duct.grilleDrop"></label>
+      <label>Dampers / other drop<input type="number" step="0.01" inputmode="decimal" data-k="duct.otherDrop"></label>
+      <label>Total effective length <span class="hint">(ft)</span><input type="number" inputmode="decimal" data-k="duct.tel"></label>
+      <label>Branch duct type<select data-k="duct.material"><option value="flex">Flex (stretched tight)</option><option value="metal">Metal</option></select></label>
+      <label>Max CFM per run<input type="number" inputmode="decimal" data-k="duct.maxRunCfm"></label>
+      <label>Trunk height <span class="hint">(in.)</span><input type="number" inputmode="decimal" data-k="duct.trunkHeight"></label>
+    </div>
+    <p class="muted">Total effective length = longest supply run + longest return run, including fitting equivalent lengths.</p>
+  </details>
+
+  <section class="card span2 no-print">
+    <h2>Rooms <button class="primary" id="addRoom">+ Add room</button></h2>
+    <div id="rooms"></div>
+  </section>
+
+  <section class="card span2 no-print">
+    <h2>Save / share</h2>
+    <div class="row-actions">
+      <button class="primary" id="print">Print / PDF</button>
+      <button id="copy">Copy job</button>
+      <button id="save">Save on this device</button>
+      <button id="load">Load saved</button>
+      <button id="export">Download job file</button>
+      <label style="display:inline-block"><button type="button" id="openFile">Open job file</button>
+        <input type="file" id="importFile" accept=".json,application/json" style="display:none"></label>
+      <button id="reset">Start over (sample house)</button>
+    </div>
+    <p class="muted" id="saveMsg"></p>
+  </section>
+</main>
+<footer>Simplified method: conduction (U × area × ΔT), window solar gain, infiltration by air changes, people and appliance gains, duct loss/gain factors. Duct sizes use the ASHRAE round-duct friction equation with a flex-duct allowance. Not a substitute for Manual J/S/D.</footer>
+
+<script src="calc.js"></script>
+<script>
+(function () {
+  "use strict";
+  const LC = window.LoadCalc;
+  const STORE = "loadcalc-job-v1";
+  const clone = (o) => JSON.parse(JSON.stringify(o));
+  let state = clone(LC.DEFAULTS);
+
+  const $ = (s, el) => (el || document).querySelector(s);
+  const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
+  const fmt = (n) => Math.round(n).toLocaleString();
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  function getPath(obj, path) { return path.split(".").reduce((o, k) => (o == null ? o : o[k]), obj); }
+  function setPath(obj, path, val) { const ks = path.split("."); const last = ks.pop(); ks.reduce((o, k) => o[k], obj)[last] = val; }
+
+  // ---- Fill select options from the reference tables ----
+  $$("select[data-opts]").forEach((sel) => {
+    const table = LC[sel.dataset.opts];
+    sel.innerHTML = Object.keys(table).map((k) => `<option value="${k}">${esc(table[k].label)}</option>`).join("");
+  });
+
+  function bindGlobals() {
+    $$("[data-k]").forEach((el) => { const v = getPath(state, el.dataset.k); el.value = v == null ? "" : v; });
+  }
+  document.addEventListener("input", (e) => {
+    const el = e.target;
+    if (el.dataset.k) {
+      const isNum = el.type === "number";
+      setPath(state, el.dataset.k, isNum ? (el.value === "" ? "" : parseFloat(el.value)) : el.value);
+      update();
+    } else if (el.dataset.rk !== undefined) {
+      const r = state.rooms[+el.dataset.room];
+      let v = el.type === "checkbox" ? el.checked : el.type === "number" ? (el.value === "" ? "" : parseFloat(el.value)) : el.value;
+      if (el.dataset.win !== undefined) r.windows[+el.dataset.win][el.dataset.rk] = v;
+      else r[el.dataset.rk] = v;
+      update();
+    }
+  });
+  document.addEventListener("change", (e) => { if (e.target.type === "checkbox" || e.target.tagName === "SELECT") e.target.dispatchEvent(new Event("input", { bubbles: true })); });
+
+  // ---- Rooms ----
+  function field(i, key, label, type, extra) {
+    const v = state.rooms[i][key];
+    return `<label>${label}<input type="${type || "number"}" ${type ? "" : 'inputmode="decimal"'} data-room="${i}" data-rk="${key}" value="${esc(v)}" ${extra || ""}></label>`;
+  }
+  function renderRooms() {
+    const slab = LC.FLOOR[state.house.floor].f !== undefined;
+    $("#rooms").innerHTML = state.rooms.map((r, i) => `
+      <div class="room">
+        <div class="room-head">
+          <input data-room="${i}" data-rk="name" value="${esc(r.name)}" aria-label="Room name">
+          <button class="link" data-del="${i}">Remove</button>
+        </div>
+        <div class="grid3">
+          ${field(i, "length", "Length ft")}
+          ${field(i, "width", "Width ft")}
+          ${field(i, "height", "Ceiling ft")}
+          ${field(i, "extWall", "Exterior wall ft")}
+          ${field(i, "doors", "Exterior doors")}
+          ${slab ? field(i, "slabPerim", "Slab edge ft") : '<div></div>'}
+          ${field(i, "people", "People")}
+          ${field(i, "gains", "Appliance Btu/h")}
+          <label class="check"><input type="checkbox" data-room="${i}" data-rk="ceilingExposed" ${r.ceilingExposed ? "checked" : ""}>Attic above</label>
+        </div>
+        <div class="sub">Windows</div>
+        ${(r.windows || []).map((w, j) => `
+          <div class="win">
+            <label>Faces<select data-room="${i}" data-win="${j}" data-rk="dir">${LC.DIRECTIONS.map((d) => `<option ${d === w.dir ? "selected" : ""} value="${d}">${d === "SKY" ? "Skylight" : d}</option>`).join("")}</select></label>
+            <label>Width ft<input type="number" inputmode="decimal" data-room="${i}" data-win="${j}" data-rk="w" value="${esc(w.w)}"></label>
+            <label>Height ft<input type="number" inputmode="decimal" data-room="${i}" data-win="${j}" data-rk="h" value="${esc(w.h)}"></label>
+            <label>Qty<input type="number" inputmode="numeric" data-room="${i}" data-win="${j}" data-rk="qty" value="${esc(w.qty)}"></label>
+            <button class="link" data-delwin="${i}:${j}" aria-label="Remove window">✕</button>
+          </div>`).join("")}
+        <button style="margin-top:8px" data-addwin="${i}">+ Window</button>
+      </div>`).join("");
+  }
+  $("#rooms").addEventListener("click", (e) => {
+    const t = e.target;
+    if (t.dataset.del !== undefined) { state.rooms.splice(+t.dataset.del, 1); renderRooms(); update(); }
+    else if (t.dataset.addwin !== undefined) { state.rooms[+t.dataset.addwin].windows.push({ dir: "S", w: 3, h: 4, qty: 1 }); renderRooms(); update(); }
+    else if (t.dataset.delwin !== undefined) { const [i, j] = t.dataset.delwin.split(":").map(Number); state.rooms[i].windows.splice(j, 1); renderRooms(); update(); }
+  });
+  $("#addRoom").addEventListener("click", () => {
+    state.rooms.push({ name: "New room", length: 12, width: 12, height: 8, extWall: 12, ceilingExposed: true, slabPerim: 12, windows: [{ dir: "S", w: 3, h: 4, qty: 1 }], people: 1, gains: 0, doors: 0 });
+    renderRooms(); update();
+    const rooms = $$("#rooms .room"); rooms[rooms.length - 1].scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+  // Floor type changes which room fields show
+  $("[data-k='house.floor']").addEventListener("change", () => renderRooms());
+
+  // ---- Results ----
+  function update() {
+    let r;
+    try { r = LC.calc(state); } catch (err) { $("#results").innerHTML = `<div class="warn">Check the inputs: ${esc(err.message)}</div>`; return; }
+    const t = r.tot, d = r.duct;
+    const f80 = r.furnaces[0], f96 = r.furnaces[1];
+    const furn = (f) => f.input ? `${fmt(f.input)} input (${fmt(f.output)} out)` : "Too big for one furnace";
+    const dsz = (x) => x && !x.fail && x.d ? `${x.d}"` : "—";
+    $("#results").innerHTML = `
+      <h2>Results <span class="muted print-only">${esc(state.project.name)} · ${esc(state.project.address)}</span></h2>
+      <div class="tiles">
+        <div class="tile cool"><div class="v">${(t.tons).toFixed(2)} tons</div><div class="l">Cooling load ${fmt(t.cool)} Btu/h</div></div>
+        <div class="tile heat"><div class="v">${fmt(t.heat)}</div><div class="l">Heating load Btu/h</div></div>
+        <div class="tile"><div class="v">${r.pickTons ? r.pickTons + " ton" : "Split it"}</div><div class="l">${r.pickTons ? `Suggested AC / HP (${Math.round(r.oversize * 100)}% of load)` : "More than one 5-ton system"}</div></div>
+        <div class="tile"><div class="v">${fmt(r.sysCfm)} CFM</div><div class="l">Design airflow (cool ${fmt(r.coolCfm)} / heat ${fmt(r.heatCfm)})</div></div>
+      </div>
+      ${r.warnings.map((w) => `<div class="warn">${esc(w)}</div>`).join("")}
+
+      <div class="sub" style="margin-top:14px">Equipment</div>
+      <div class="kv">
+        <div>Conditioned area</div><div>${fmt(t.area)} sq ft</div>
+        <div>Sq ft per ton</div><div>${fmt(t.sqftPerTon)}</div>
+        <div>Sensible / latent cooling</div><div>${fmt(t.sens)} / ${fmt(t.latent)}</div>
+        <div>Sensible heat ratio</div><div>${t.shr.toFixed(2)}</div>
+        <div>Furnace, 80% AFUE</div><div>${furn(f80)}</div>
+        <div>Furnace, 96% AFUE</div><div>${furn(f96)}</div>
+      </div>
+      <p class="muted">Nominal tons and AFUE are starting points. Confirm the final pick with the maker's expanded performance data at 96°F and 3,600 ft, and the furnace's rated output after its altitude derate. Heat pumps also need a balance-point check (not covered here).</p>
+
+      <div class="sub">Room by room</div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Room</th><th>Sq ft</th><th>Heat Btu/h</th><th>Cool sens.</th><th>Heat CFM</th><th>Cool CFM</th><th>Supply runs</th><th>Mini split head</th></tr></thead>
+        <tbody>${r.rooms.map((x) => `<tr>
+          <td>${esc(x.name)}</td><td>${fmt(x.area)}</td><td>${fmt(x.heat)}</td><td>${fmt(x.sens)}</td><td>${fmt(x.heatCfm)}</td><td>${fmt(x.coolCfm)}</td>
+          <td>${x.runSize.fail ? "—" : `${x.runs} × ${x.runSize.d}" <span class="muted">(${fmt(x.runSize.fpm)} fpm)</span>`}</td>
+          <td>${x.head ? fmt(x.head / 1000) + "k" : "Needs more"}</td></tr>`).join("")}</tbody>
+        <tfoot><tr><td>Total</td><td>${fmt(t.area)}</td><td>${fmt(t.heat)}</td><td>${fmt(t.sens)}</td><td>${fmt(r.heatCfm)}</td><td>${fmt(r.coolCfm)}</td><td></td><td></td></tr></tfoot>
+      </table></div>
+      <p class="muted">Each room shows its heating and cooling airflow, which are your balancing targets for each season. Runs are sized for the larger one. Mini split head = smallest standard head that covers the room's full cooling load and its full heating load at design cold (nameplate × cold output factor). Check the maker's cold-weather tables. Small rooms often share a head with the room next door.</p>
+
+      <div class="sub">Ducts</div>
+      <div class="kv">
+        <div>Available static (after components)</div><div>${d.asp.toFixed(2)} in. w.c.</div>
+        <div>Design friction rate</div><div>${d.ok ? d.fr.toFixed(3) + " in./100 ft" : "—"}</div>
+        <div>Supply trunk</div><div>${d.supplyTrunk.fail ? "—" : `${d.supplyTrunk.d}" round or ${d.trunkRect.fail ? "split it" : d.trunkRect.w + "×" + d.trunkRect.h}`}</div>
+        <div>Return trunk</div><div>${d.returnTrunk.fail ? "—" : `${d.returnTrunk.d}" round or ${d.returnRect.fail ? "split it" : d.returnRect.w + "×" + d.returnRect.h}`}</div>
+        <div>Return grille free area</div><div>${fmt(d.returnFreeSqIn)} sq in</div>
+        <div>Return grille face size (~70% free)</div><div>${fmt(d.returnGrilleSqIn)} sq in</div>
+        <div>Filter grille face area</div><div>${fmt(d.filterGrilleSqIn)} sq in</div>
+      </div>
+      <p class="muted">Rectangular sizes are equal-friction equivalents that also meet the velocity limit. Branch velocity is capped at 700 fpm, supply trunk at 900 fpm, return at 700 fpm. Mains are sized for the larger of heating and cooling airflow. Flex uses a 1.3× friction allowance for stretched flex, so use the maker's data where you have it. Subtract only the parts that are outside the blower's rating table (don't count an internal coil twice).</p>
+
+      <details class="no-print" style="margin-top:8px"><summary class="muted">Where the load comes from (whole house)</summary>
+        ${breakdown(r)}
+      </details>`;
+  }
+  function breakdown(r) {
+    const keys = ["walls", "windows", "doors", "ceiling", "floor", "infiltration", "people", "appliances", "ducts"];
+    const sum = {}; keys.forEach((k) => (sum[k] = { h: 0, c: 0 }));
+    r.rooms.forEach((x) => keys.forEach((k) => { sum[k].h += x.parts[k].h; sum[k].c += x.parts[k].c; }));
+    return `<div class="table-wrap"><table><thead><tr><th>Part</th><th>Heating</th><th>Cooling (sens.)</th></tr></thead><tbody>${
+      keys.map((k) => `<tr><td>${k[0].toUpperCase() + k.slice(1)}</td><td>${fmt(sum[k].h)}</td><td>${fmt(sum[k].c)}</td></tr>`).join("")
+    }</tbody></table></div>`;
+  }
+
+  // ---- Save / load ----
+  const msg = (m) => { $("#saveMsg").textContent = m; };
+  function loadState(obj) {
+    const base = clone(LC.DEFAULTS);
+    state = { project: { ...base.project, ...obj.project }, design: { ...base.design, ...obj.design }, house: { ...base.house, ...obj.house }, duct: { ...base.duct, ...obj.duct }, rooms: Array.isArray(obj.rooms) ? obj.rooms : base.rooms };
+    bindGlobals(); renderRooms(); update();
+  }
+  $("#save").addEventListener("click", () => { try { localStorage.setItem(STORE, JSON.stringify(state)); msg("Saved on this device."); } catch (e) { msg("Couldn't save here. Use “Download job file” instead."); } });
+  $("#load").addEventListener("click", () => { try { const s = localStorage.getItem(STORE); if (!s) return msg("Nothing saved yet."); loadState(JSON.parse(s)); msg("Loaded."); } catch (e) { msg("Couldn't load. Use “Open job file” instead."); } });
+  $("#export").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+    a.download = (state.project.name || "job").replace(/[^a-z0-9]+/gi, "-") + ".json"; a.click(); URL.revokeObjectURL(a.href);
+  });
+  $("#importFile").addEventListener("change", (e) => {
+    const file = e.target.files[0]; if (!file) return;
+    file.text().then((t) => { loadState(JSON.parse(t)); msg("Opened " + file.name); }).catch(() => msg("That file couldn't be read."));
+    e.target.value = "";
+  });
+  let resetArmed = false;
+  $("#reset").addEventListener("click", (e) => {
+    if (!resetArmed) { resetArmed = true; e.target.textContent = "Tap again to clear this job"; setTimeout(() => { resetArmed = false; e.target.textContent = "Start over (sample house)"; }, 4000); return; }
+    resetArmed = false; e.target.textContent = "Start over (sample house)"; loadState(clone(LC.DEFAULTS)); msg("Loaded the sample house.");
+  });
+  $("#print").addEventListener("click", () => window.print());
+  $("#openFile").addEventListener("click", () => $("#importFile").click());
+  $("#copy").addEventListener("click", () => {
+    const txt = JSON.stringify(state, null, 2);
+    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => msg("Job copied. Paste it into a note or message to keep it."), () => msg("Couldn't copy here."));
+    else msg("Couldn't copy here.");
+  });
+  // Inside the Claude viewer, printing and downloads are blocked, so hide those buttons.
+  let framed = false; try { framed = window.self !== window.top; } catch (e) { framed = true; }
+  if (framed) { $("#print").style.display = "none"; $("#export").style.display = "none"; }
+
+  try { window.claude && window.claude.hot && window.claude.hot.snapshot(() => state); } catch (e) {}
+  const start = (saved) => { if (saved && saved.rooms) loadState(saved); else { bindGlobals(); renderRooms(); update(); } };
+  if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(start); else start(window.claude && window.claude.hot && window.claude.hot.data);
+})();
+</script>
+</body>
+</html>
