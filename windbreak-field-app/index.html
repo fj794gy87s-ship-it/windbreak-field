@@ -232,7 +232,7 @@ td input,td select{min-height:38px;padding:6px 9px}
 .it .pr{text-align:right;flex:none}.it .pr b{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums;display:block}.it .pr small{color:var(--ok);font-weight:700;font-size:12px}
 .it .tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
 .it mark{background:light-dark(#ffe9d9,#4a2614);color:inherit;border-radius:3px;padding:0 1px}
-.pickbar{position:sticky;top:76px;z-index:20;display:flex;align-items:center;gap:10px;background:var(--navy);color:#fff;border-radius:14px;padding:10px 14px;margin-bottom:12px;font-weight:600}
+.pickbar svg{width:18px;height:18px;flex:none}.pickbar span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pickbar{position:sticky;top:76px;z-index:20;display:flex;align-items:center;gap:10px;background:var(--navy);color:#fff;border-radius:14px;padding:10px 14px;margin-bottom:12px;font-weight:600}
 @media(max-width:959px){.pickbar{top:118px}}
 /* sheet / dialog */
 #sheet{position:fixed;inset:0;z-index:60;background:rgba(6,14,26,.55);display:grid;place-items:center;padding:20px;animation:fade .15s}
@@ -285,7 +285,7 @@ td input,td select{min-height:38px;padding:6px 9px}
 .morelist{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
 .morelist a,.morelist button{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;background:var(--s1);border:1px solid var(--line);font-weight:700;color:var(--ink);cursor:pointer;text-align:left;min-height:64px}
 .morelist svg{width:22px;height:22px;color:var(--cu-ink);flex:none}
-.login{max-width:420px;margin:6vh auto 0;display:grid;gap:16px}.login .logo{background:#fff;border-radius:18px;padding:18px}
+.login{width:100%;max-width:420px;margin:6vh auto 0;display:grid;gap:16px;min-width:0}.login .logo{background:#fff;border-radius:18px;padding:18px 22px;overflow:hidden}.login .logo svg{width:100%;height:auto;max-height:110px;display:block}
 body.auth #side,body.auth #top,body.auth #tabs,body.auth #banner,body.auth #prac{display:none!important}
 body.auth #app{grid-template-columns:minmax(0,1fr)}body.auth main{max-width:none;padding:calc(24px + var(--safe-t)) 16px 40px;min-height:100vh;background:var(--navy)}
 </style>
