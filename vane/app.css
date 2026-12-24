@@ -236,7 +236,7 @@ label:has(> .file:focus-visible) { outline: 3px solid var(--focus); outline-offs
 #sheet footer .btn { flex: 1; min-height: 54px; }
 #sheet footer .btn.fit { flex: 0 0 auto; }
 #sheet .plate { background: var(--well); }
-#sheet .plate.list { background: none; padding: 0; }
+#sheet .plate.list { background: none; padding: 0; border-radius: 0; box-shadow: none; }
 #sheet.full .panel { height: 100dvh; max-height: 100dvh; max-width: none; border-radius: 0; padding-top: var(--safe-t); }
 #sheet.command { align-items: stretch; background: color-mix(in srgb, var(--bg) 90%, transparent); -webkit-backdrop-filter: blur(26px); backdrop-filter: blur(26px); }
 #sheet.command .panel { background: none; height: 100dvh; max-height: 100dvh; border-radius: 0; padding-top: calc(var(--safe-t) + 6px); max-width: 680px; }
