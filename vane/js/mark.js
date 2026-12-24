@@ -1,0 +1,3 @@
+// The Vane mark: a louver opening, cool on one side and warm on the other.
+import { raw } from './view.js';
+export const mark = () => raw('<svg viewBox="0 0 96 96" aria-hidden="true"><defs><linearGradient id="vm" x1="16" x2="80" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#0089cf"/><stop offset="1" stop-color="#ff6a1f"/></linearGradient></defs><rect width="96" height="96" fill="#0f161b"/><path d="M16 30h64v9a7 7 0 01-7 7H23a7 7 0 01-7-7z" fill="#fff"/><path d="M22 55c14 6 38 6 52 0M29 66c11 4.500 27 4.500 38 0M37 76c7 2.500 15 2.500 22 0" fill="none" stroke="url(#vm)" stroke-width="5.500" stroke-linecap="round"/></svg>'.replace(/\.500/g, '.5'));
