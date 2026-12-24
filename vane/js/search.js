@@ -24,6 +24,9 @@ const SAME = [
 const NEXT = '(?=\\s*$|\\s+(?:install\\w*|price|cost|quote|estimate|system|unit|and|for|with|put)\\b)';
 const TROUBLE = [
   [/^(?!.*(refrigerant|freon|puron|\br-?(410|22|32|454))).*((smell|odou?r|stink)\w*( of| like)?( natural| propane)? gas|\bgas (smell|odou?r|leak\w*)|rotten eggs?|sulfur)/, ['HT-GASLEAK', 'HT-GASFLEX', 'HT-GV'], 'If you smell gas, get everyone out and call the gas company first'],
+  [/\b(lev|eev)s?\b|(electronic|linear) expansion( valve)?/, ['MS-EEV-COIL', 'MS-EEV-BODY'], 'Mini split expansion valve'],
+  [/(mini ?-?split|ductless|\bhead)\b.*\b(boards?|pcb)\b|^\s*(circuit board|pcb)s?\s*$/, ['MS-PCB-IN', 'MS-PCB-OUT', 'HT-BOARD'], 'Mini split boards'],
+  [/\b(blower|indoor fan)( motor)? cap(acitor)?s?\b/, ['CAP-S5-', 'CAP-S75-', 'CAP-S10-', 'CAP-S15-'], 'Blower capacitors'],
   [/holidays?|christmas|thanksgiving|new year.?s( day| eve)?\b/, ['SVC-DIAG-HOL', 'SVC-DIAG-AH'], 'Holiday visits'],
   [/after ?-?hours?|emergency(?! heat)|over ?night|night ?time|\bat night\b|\bnights\b|weekends?|saturday|sunday/, ['SVC-DIAG-AH', 'SVC-DIAG-HOL', 'SVC-DIAG'], 'After-hours visits'],
   [new RegExp(`^\\s*(mini ?-?splits?|ductless)\\s*$|(new|install\\w*|add|put in) (a |an |some )?(new )?(mini ?-?splits?|ductless)${NEXT}|(mini ?-?splits?|ductless) (system |unit )?(install\\w*|system|quote|estimate|price|cost)`), ['MSI-1Z', 'MSI-2Z', 'MSI-3Z', 'MSI-4Z', 'MSI-5Z', 'MSI-'], 'New mini splits'],

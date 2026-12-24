@@ -374,12 +374,15 @@ tr:last-child td { border-bottom: 0; }
 .mine { justify-self: end; max-width: 86%; background: var(--main); color: var(--on-main); padding: 12px 16px; border-radius: 22px 22px 6px 22px; white-space: pre-wrap; }
 .says { font-size: 16.5px; line-height: 1.5; display: grid; gap: 10px; }
 .says ul, .says ol { padding-left: 24px; display: grid; gap: 7px; }
+.says li > ul { margin-top: 7px; padding-left: 18px; }
 .says h3 { font-size: 17px; margin-top: 4px; }
 .says code { font: 600 .95em Host, sans-serif; background: color-mix(in srgb, var(--ink) 9%, transparent); padding: 1px 6px; border-radius: 6px; }
 .srcs { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; }
 .srcs a { color: var(--cool); min-height: 32px; display: inline-flex; align-items: center; }
 .composer { position: fixed; z-index: 20; left: 0; right: 0; bottom: calc(var(--safe-b) + var(--dock) + 18px); padding: 0 var(--pad); }
 .composer > div { max-width: 688px; margin: 0 auto; padding: 7px; border-radius: 26px; background: var(--plate); box-shadow: 0 14px 34px -12px rgba(10, 22, 30, .5), inset 0 0 0 1px var(--line); }
+/* The answer scrolls out of sight behind the question box instead of showing through around it. */
+.composer::before { content: ''; position: absolute; z-index: -1; left: 0; right: 0; top: -30px; bottom: -160px; background: linear-gradient(transparent, var(--bg) 40px); pointer-events: none; }
 .composer .line { align-items: flex-end; gap: 6px; }
 .composer textarea { min-height: 44px; max-height: 150px; background: none; border: 0; padding: 10px 6px; resize: none; }
 .composer .round { background: none; box-shadow: none; }

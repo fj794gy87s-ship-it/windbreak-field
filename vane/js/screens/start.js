@@ -32,13 +32,14 @@ function firstRun() {
 }
 export const total = (n) => Object.values(n).reduce((a, x) => a + x, 0);
 export const told = (n) => { const w = { customers: 'customer', jobs: 'job', punches: 'time punch', expenses: 'receipt', notes: 'field note' }, p = Object.entries(w).filter(([k]) => n[k]).map(([k, l]) => plural(n[k], l, l === 'time punch' ? 'time punches' : undefined)); return p.length ? `Brought over ${p.join(', ')}` : 'Nothing new to bring over'; };
-export async function bringFromOld() { const got = {}; if (hasDatabase && net.state === 'on') { const rows = await oldRecords(); Object.assign(got, fromRows(rows)); } const local = oldHere(); if (local && !got.jobs?.length && !got.customers?.length) Object.assign(got, local); const list = convert(got), T = list.filter(([k]) => k === 'team').map(([, t]) => t).filter((t) => t.active !== false), mail = (t) => String(t.email || '').trim().toLowerCase();
+let samplesOnly = false;
+export async function bringFromOld() { const got = {}; if (hasDatabase && net.state === 'on') { const rows = await oldRecords(); Object.assign(got, fromRows(rows)); } const local = oldHere(); if (local && !got.jobs?.length && !got.customers?.length) Object.assign(got, local); const list = convert(got); samplesOnly = !list.some(([k]) => ['team', 'customers', 'jobs'].includes(k)) && !!(got.jobs?.length || got.customers?.length); const T = list.filter(([k]) => k === 'team').map(([, t]) => t).filter((t) => t.active !== false), mail = (t) => String(t.email || '').trim().toLowerCase();
   if (hasDatabase && net.email && T.some((t) => t.role === 'Owner' && mail(t)) && !T.some((t) => ['Owner', 'Office'].includes(t.role) && mail(t) === net.email)) throw new Error(`Sign in as the owner (${mail(T.find((t) => t.role === 'Owner' && mail(t)))}) to bring these over.`);
   return bringIn(list); }
 
 does({
   firstStep: (el) => { step = el.dataset.v; note = ''; redraw(); },
-  bringOver: async () => { if (busy) return; busy = true; note = ''; redraw(); try { const n = await bringFromOld(); if (!crew().length) note = 'There weren\'t any records to bring over. You can start a new shop instead.'; else { toast(told(n)); go('#/today'); } } catch (e) { note = /PGRST205|42P01/.test(e.code || '') ? 'This database doesn\'t have any Windbreak records.' : `Couldn't read your Windbreak records. ${navigator.onLine === false ? 'You need signal for this.' : e.message}`; } busy = false; redraw(); },
+  bringOver: async () => { if (busy) return; busy = true; note = ''; redraw(); try { const n = await bringFromOld(); if (!crew().length) note = samplesOnly ? 'Everything in your Windbreak app is sample data, so there\'s nothing to bring over. Tap Start a new shop.' : 'There weren\'t any records to bring over. You can start a new shop instead.'; else { toast(told(n)); go('#/today'); } } catch (e) { note = /PGRST205|42P01/.test(e.code || '') ? 'This database doesn\'t have any Windbreak records.' : `Couldn't read your Windbreak records. ${navigator.onLine === false ? 'You need signal for this.' : e.message}`; } busy = false; redraw(); },
 });
 const redraw = () => dispatchEvent(new Event('vane-draw'));
 document.addEventListener('submit', async (e) => {
