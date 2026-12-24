@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vane</title>
+<meta name="description" content="Runs a small heating and air company from a phone: jobs, prices, payments, hours, payroll and an HVAC expert.">
+<meta name="claude:search" content="Vane, a field service app for a small residential heating and air company. Techs run each visit in six steps, search a price book, show Good, Better and Best options, get signatures, record payments and clock in on a time clock drawn as a mini split head. The office gets follow-ups, payroll, purchase orders and profit. Includes a charge check, load calc and an HVAC expert that answers with Claude. Porcelain and black-glass look with lit dot-matrix numbers, plus a practice shop.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#e6ebee">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Vane">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="fonts/host.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+<script>
+// Set the colors before anything shows, so there's no flash.
+(function () {
+  var t = ''; try { t = localStorage.getItem('vane-theme') || ''; } catch (e) { /* private window */ }
+  var host = document.documentElement.getAttribute('data-theme');
+  document.documentElement.setAttribute('data-theme', t || host || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+})();
+</script>
+</head>
+<body class="bare">
+<a class="skip" href="#app">Skip to the page</a>
+<div id="bar" role="status"></div>
+<main id="app" tabindex="-1"><div class="gate" id="starting"><p class="mute">Opening Vane…</p></div></main>
+<nav id="dock" aria-label="Main"></nav>
+<div id="sheet" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>Vane needs JavaScript turned on.</noscript>
+<script src="config.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
